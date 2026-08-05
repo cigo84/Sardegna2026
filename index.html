@@ -4,50 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sardegna Expedition 2026 — Home & Mappa</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <style>
-        :root { --primary: #005f73; --secondary: #0a9396; --accent: #ee9b00; --dark: #1d3557; --light: #f8f9fa; --bg-card: #ffffff; --text: #2b2d42; --border-color: #cbd5e1; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        body { background-color: var(--light); color: var(--text); line-height: 1.7; }
-        header { background: linear-gradient(135deg, var(--dark), var(--primary)); color: white; padding: 2.5rem 1rem; text-align: center; }
-        header h1 { font-size: 2rem; margin-bottom: 0.6rem; }
-        .route-banner { display: inline-block; background: var(--accent); color: white; padding: 0.4rem 1.2rem; border-radius: 20px; font-weight: bold; font-size: 0.88rem; }
-        nav { position: sticky; top: 0; background-color: var(--primary); z-index: 1000; display: flex; justify-content: center; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-        nav a { color: white; padding: 0.85rem 1.1rem; text-decoration: none; font-weight: 600; font-size: 0.88rem; }
-        nav a:hover, nav a.active { background-color: var(--secondary); }
-        @media (max-width: 768px) { nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; } nav a { white-space: nowrap; flex-shrink: 0; } }
-        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
-        .section { background: var(--bg-card); border-radius: 12px; padding: 1.8rem; margin-bottom: 2.5rem; border: 1px solid var(--border-color); }
-        #map-container { height: 520px; width: 100%; border-radius: 10px; border: 2px solid var(--primary); z-index: 1; }
-        .map-legend { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem; padding: 0.8rem; background: #f1f5f9; border-radius: 8px; font-size: 0.85rem; font-weight: bold; }
-        .popup-title { font-weight: bold; font-size: 0.95rem; color: var(--primary); }
-        .card-box { background: #f8fafc; border: 1px solid var(--border-color); border-left: 5px solid var(--primary); border-radius: 8px; padding: 1.3rem; margin-bottom: 1.5rem; }
-        .info-box { background-color: #f0f9ff; border-left: 5px solid #0284c7; color: #075985; padding: 1rem; border-radius: 6px; margin: 1.2rem 0; }
-        .alert-box { background-color: #fef2f2; border-left: 5px solid #ef4444; color: #991b1b; padding: 1rem; border-radius: 6px; margin: 1.2rem 0; }
-        footer { text-align: center; padding: 2.5rem 1rem; background: var(--dark); color: white; margin-top: 3rem; }
-    </style>
 </head>
 <body>
 
     <header>
         <h1>🏝️ SARDEGNA EXPEDITION & CLIMBING HUB 2026</h1>
-        <p>Portale Integrale: Spiagge, Barche, Entroterra, Trekking, Asinara, Vie Lunghe & DWS</p>
-        <div class="route-banner">🔄 Itinerario Road-Trip: Arrivo Olbia (7 Agosto) ➔ Giro ANTIORARIO</div>
+        <p>Guida Pratica Attività: Spiagge, Borghi Storici, Entroterra, Trekking, Asinara, Vie Lunghe, Falesie & DWS</p>
+        <div class="route-banner">🔄 Itinerario Road-Trip: Arrivo Olbia (7 Agosto, h 16:00 ➔ Spiaggia del Principe) ➔ Giro ANTIORARIO</div>
     </header>
 
     <nav>
-        <a href="index.html" class="active">🗺️ Home & Mappa</a>
-        <a href="mare.html">🏖️ Mare & Barche</a>
-        <a href="esplorazione.html">🥾 Trekking & Entroterra</a>
-        <a href="climbing.html">🧗 Arrampicata & DWS</a>
+        <a href="index.html" class="active">🗺️ Mappa</a>
+        <a href="spiagge.html">🏖️ 23 Spiagge</a>
+        <a href="borghi.html">🏛️ Borghi & Cibo</a>
+        <a href="barche.html">🛥️ Gommone/Canoa</a>
+        <a href="trekking.html">🥾 Trekking</a>
+        <a href="asinara.html">🚲 Asinara</a>
+        <a href="vie-lunghe.html">🧗‍♂️ Vie Lunghe</a>
+        <a href="monotiri.html">🧗‍♀️ Monotiri</a>
+        <a href="dws.html">🌊 Water Solo</a>
     </nav>
 
     <div class="container">
 
-        <!-- SEZIONE MAPPA -->
         <section class="section">
-            <h2>🗺️ Mappa Interattiva Generale della Sardegna</h2>
-            <p>Esplora gli oltre 65 punti mappati. Clicca sugli spilli per aprire il link a <strong>Google Maps</strong> o saltare direttamente alle schede dettagliate nelle altre pagine.</p>
+            <h2>🗺️ Mappa Interattiva Completa con Tutti i Punti della Guida</h2>
+            <p>Esplora oltre 60+ punti mappati in tutta la Sardegna. Clicca sugli spilli per aprire il link a <strong>Google Maps</strong> o saltare direttamente alle schede dettagliate nelle altre pagine del sito.</p>
             
             <div id="map-container"></div>
 
@@ -56,28 +40,27 @@
                 <span>🏛️ Borghi & Entroterra</span>
                 <span>🥾 Trekking & Cascate</span>
                 <span>🚲 Asinara</span>
-                <span>🧗 Arrampicata</span>
-                <span>🌊 Water Solo</span>
+                <span>🧗 Arrampicata & Falesie</span>
+                <span>🌊 Deep Water Solo</span>
             </div>
         </section>
 
-        <!-- GUIA METEO E VENTI -->
         <section class="section">
             <h2>💨 Guida Venti & Strategia Costiera (Maestrale vs Scirocco)</h2>
             <div class="info-box">
-                <strong>💡 La regola d'oro per le vacanze in Sardegna:</strong> Il vento decide dove andare! Scegliere la costa giusta evita onde alte, vento forte in spiaggia e uscite in canoa o gommone noiose.
+                <strong>💡 La regola d'oro per le vacanze in Sardegna:</strong> Il vento decide dove andare! Scegliere la costa giusta evita onde alte, vento forte in spiaggia e rende piacevoli le uscite in canoa o gommone.
             </div>
 
             <div class="card-box">
                 <h4>🌬️ Se spira MAESTRALE (Da Nord-Ovest)</h4>
-                <p>Spazza le coste Ovest e Nord dell'isola (Alghero, Stintino, Bosa, Capo Testa, Rena Majore).</p>
+                <p>Crea onde e mare mosso sulle coste Ovest e Nord dell'isola (Alghero, Stintino, Bosa, Capo Testa, Rena Majore).</p>
                 <p><strong>Dove ripararsi:</strong> Rifugiati sulla <strong>Costa Est</strong> (Golfo di Orosei, Cala Gonone, San Teodoro, Posada) oppure nelle baie riparate del Sud (Tuerredda, Chia).</p>
             </div>
 
             <div class="card-box">
                 <h4>🌬️ Se spira SCIROCCO / OSTRO (Da Sud / Sud-Est)</h4>
                 <p>Crea onda e vento sulla costa Est e Sud-Est (Villasimius, Costa Rei, Golfo di Orosei).</p>
-                <p><strong>Dove ripararsi:</strong> Spostati sulla <strong>Costa Ovest o Nord-Ovest</strong> (Alghero, Porto Conte, Bosa, Penisola del Sinis) dove il mare sarà piatto come un olio.</p>
+                <p><strong>Dove ripararsi:</strong> Spostati sulla <strong>Costa Ovest o Nord-Ovest</strong> (Alghero, Porto Conte, Bosa, Penisola del Sinis) dove troverai mare piatto come un olio.</p>
             </div>
 
             <div class="card-box">
@@ -86,7 +69,6 @@
             </div>
         </section>
 
-        <!-- CHECKLIST & APP -->
         <section class="section">
             <h2>📲 App Indispensabili & Checklist dello Zaino</h2>
             <div class="card-box">
@@ -94,7 +76,7 @@
                 <ul>
                     <li><strong>Heart of Sardinia:</strong> Obbligatoria per prenotare Cala Goloritzé (72 ore prima a mezzanotte).</li>
                     <li><strong>Windy / Windfinder:</strong> Fondamentali per controllare forza e direzione del vento prima di noleggiare barche o kayak.</li>
-                    <li><strong>theCrag / 27Crags:</strong> Guida alle falesie d'arrampicata anche offline.</li>
+                    <li><strong>theCrag / 27Crags:</strong> Guida alle falesie d'arrampicata visibile anche offline.</li>
                     <li><strong>Park4Night:</strong> Utilissima per trovare parcheggi comodi se viaggi in van o camper.</li>
                 </ul>
             </div>
@@ -102,7 +84,7 @@
             <div class="card-box">
                 <h4>🎒 Gear & Attrezzatura Tassativa nello Zaino</h4>
                 <ul>
-                    <li><strong>Borraccia Termica (Minimo 1,5L a testa):</strong> Fondamentale al sole d'agosto sui trekking.</li>
+                    <li><strong>Borraccia Termica (Minimo 1,5L a testa):</strong> Fondamentale al sole d'agosto durante i trekking.</li>
                     <li><strong>Sacca Stagna (Dry-Bag da 10L-20L):</strong> Indispensabile per proteggere telefoni e chiavi dell'auto in canoa, SUP o gommone.</li>
                     <li><strong>Scarponcini da Trekking Rigidi:</strong> Senza i quali i controllori del parco non fanno scendere a Cala Goloritzé.</li>
                     <li><strong>Magnesite Liquida:</strong> Ideale per le falesie estive e il Deep Water Solo sul mare.</li>
@@ -115,7 +97,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         const map = L.map('map-container').setView([40.1000, 9.1000], 8);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors' }).addTo(map);
 
         function getCustomIcon(cat) {
             let color, emoji;
@@ -136,46 +118,64 @@
         }
 
         const punti = [
-            { lat: 40.1083, lng: 9.6894, nome: "1. Cala Goloritzé", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", page: "mare.html#sp-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Goloritze+Baunei" },
-            { lat: 40.9658, lng: 8.2125, nome: "2. La Pelosa (Stintino)", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", page: "mare.html#sp-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Pelosa+Stintino" },
-            { lat: 40.1558, lng: 9.6841, nome: "3. Cala Mariolu", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Mariolu+Baunei" },
-            { lat: 38.8911, lng: 8.8139, nome: "4. Tuerredda", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", page: "mare.html#sp-4", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Tuerredda" },
-            { lat: 40.2248, lng: 9.6288, nome: "5. Cala Luna", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-5", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Luna+Dorgali" },
-            { lat: 41.0625, lng: 9.5532, nome: "6. Spiaggia del Principe", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-6", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+del+Principe+Arzachena" },
-            { lat: 39.9531, lng: 8.4005, nome: "7. Is Arutas", cat: "spiaggia", info: "Spiaggia (Quarzo)", page: "mare.html#sp-7", gmaps: "https://www.google.com/maps/search/?api=1&query=Is+Arutas+Cabras" },
-            { lat: 38.8872, lng: 8.8741, nome: "8. Su Giudeu", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-8", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Su+Giudeu+Chia" },
-            { lat: 40.8351, lng: 9.6812, nome: "9. Cala Brandinchi", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", page: "mare.html#sp-9", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Brandinchi+San+Teodoro" },
-            { lat: 39.1189, lng: 9.5212, nome: "10. Porto Giunco", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-10", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+Giunco+Villasimius" },
-            { lat: 39.3736, lng: 8.3789, nome: "11. Cala Domestica", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-11", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Domestica+Buggerru" },
-            { lat: 41.2425, lng: 9.1883, nome: "12. Rena Bianca", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-12", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Rena+Bianca+Santa+Teresa" },
-            { lat: 41.2421, lng: 9.1432, nome: "13. Cala Spinosa", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-13", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Spinosa+Capo+Testa" },
-            { lat: 41.0792, lng: 9.5539, nome: "14. Capriccioli", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-14", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Capriccioli" },
-            { lat: 40.4821, lng: 9.7915, nome: "15. Berchida", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-15", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Berchida" },
-            { lat: 40.8212, lng: 9.6788, nome: "16. Lu Impostu", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-16", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Lu+Impostu" },
-            { lat: 39.3364, lng: 8.4131, nome: "17. Masua", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-17", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Masua" },
-            { lat: 41.1802, lng: 9.0205, nome: "18. Rena Majore", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-18", gmaps: "https://www.google.com/maps/search/?api=1&query=Rena+Majore+Aglientu" },
-            { lat: 40.6801, lng: 8.2045, nome: "19. Porto Ferro", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-19", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+Ferro+Sassari" },
-            { lat: 39.2551, lng: 9.5731, nome: "20. Costa Rei", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-20", gmaps: "https://www.google.com/maps/search/?api=1&query=Costa+Rei+Sardegna" },
-            { lat: 40.5843, lng: 8.3152, nome: "21. Maria Pia", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-21", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Maria+Pia+Alghero" },
-            { lat: 40.7388, lng: 8.1481, nome: "22. Argentiera", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-22", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Argentiera+Sassari" },
-            { lat: 40.7812, lng: 9.6741, nome: "23. La Cinta", cat: "spiaggia", info: "Spiaggia", page: "mare.html#sp-23", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Cinta+San+Teodoro" },
-            { lat: 40.2831, lng: 9.6375, nome: "Porto Cala Gonone", cat: "spiaggia", info: "🛥️ Partenza Gommone Golfo Orosei", page: "mare.html#go-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+di+Cala+Gonone" },
-            { lat: 39.3975, lng: 8.4002, nome: "Porto Buggerru", cat: "spiaggia", info: "🛥️ Partenza Gommone Iglesiente", page: "mare.html#go-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+di+Buggerru" },
-            { lat: 40.5902, lng: 8.1685, nome: "Porto Conte", cat: "spiaggia", info: "🛥️ Partenza Gommone Capo Caccia", page: "mare.html#go-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Tramariglio+Porto+Conte" },
-            { lat: 40.2588, lng: 9.6265, nome: "Cala Fuili", cat: "trekking", info: "🛶 Partenza Canoa per Cala Luna", page: "mare.html#ca-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Cala+Fuili" },
-            { lat: 39.3364, lng: 8.4131, nome: "Masua Beach", cat: "trekking", info: "🛶 Partenza Canoa Pan di Zucchero", page: "mare.html#ca-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Masua" },
-            { lat: 40.5630, lng: 8.1610, nome: "Cala Dragunara", cat: "trekking", info: "🛶 Partenza Canoa Capo Caccia", page: "mare.html#ca-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Dragunara+Capo+Caccia" },
-            { lat: 40.1865, lng: 9.5032, nome: "Gola di Gorropu", cat: "trekking", info: "Canyon Più Profondo d'Europa", page: "esplorazione.html#tr-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Gola+di+Gorropu" },
-            { lat: 40.2405, lng: 9.4901, nome: "Villaggio Tiscali", cat: "trekking", info: "Dolina Carsica Sotterranea", page: "esplorazione.html#tr-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Tiscali+Dorgali" },
-            { lat: 39.7225, lng: 8.9890, nome: "Giara di Gesturi", cat: "trekking", info: "Cavallini Selvatici", page: "esplorazione.html#tr-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Parco+della+Giara+di+Gesturi" },
-            { lat: 39.8701, lng: 9.2285, nome: "Sa Stiddiosa", cat: "trekking", info: "Oasi d'Acqua Smeraldina", page: "esplorazione.html#tr-4", gmaps: "https://www.google.com/maps/search/?api=1&query=Sa+Stiddiosa+Seulo" },
-            { lat: 41.0531, lng: 8.3182, nome: "Asinara (Cala Reale)", cat: "asinara", info: "Isola Parco in E-Bike", page: "esplorazione.html#as-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Reale+Asinara" },
-            { lat: 40.5606, lng: 8.1631, nome: "Capo Caccia Multi", cat: "climbing", info: "3 Vie Facili Max 5b", page: "climbing.html#cm-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Capo+Caccia+Alghero" },
-            { lat: 39.3321, lng: 8.4101, nome: "Pan di Zucchero Multi", cat: "climbing", info: "Via Cinque Mori (133m)", page: "climbing.html#cm-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Pan+di+Zucchero+Masua" },
-            { lat: 40.1083, lng: 9.6894, nome: "Aguglia Goloritzé", cat: "climbing", info: "Sinfonia dei Mulini", page: "climbing.html#cm-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Aguglia+Goloritze" },
-            { lat: 41.2421, lng: 9.1432, nome: "Capo Testa La Turri", cat: "climbing", info: "Arrampicata TRAD su Granito", page: "climbing.html#cmo-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Valle+della+Luna+Capo+Testa" },
-            { lat: 39.8115, lng: 9.4981, nome: "Canyon Ulassai", cat: "climbing", info: "👑 Mecca Estiva Fresca", page: "climbing.html#cmo-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Ulassai+Canyon" },
-            { lat: 38.9951, lng: 8.3842, nome: "Nido dei Passeri", cat: "dws", info: "👑 Capitale DWS", page: "climbing.html#dws-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Nido+dei+Passeri+Sant+Antioco" }
+            { lat: 40.1083, lng: 9.6894, nome: "1. Cala Goloritzé", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", page: "spiagge.html#sp-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Goloritze+Baunei" },
+            { lat: 40.9658, lng: 8.2125, nome: "2. La Pelosa (Stintino)", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", page: "spiagge.html#sp-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Pelosa+Stintino" },
+            { lat: 40.1558, lng: 9.6841, nome: "3. Cala Mariolu", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Mariolu+Baunei" },
+            { lat: 38.8911, lng: 8.8139, nome: "4. Tuerredda (Teulada)", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", page: "spiagge.html#sp-4", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Tuerredda" },
+            { lat: 40.2248, lng: 9.6288, nome: "5. Cala Luna", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-5", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Luna+Dorgali" },
+            { lat: 41.0625, lng: 9.5532, nome: "6. Spiaggia del Principe", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-6", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+del+Principe+Arzachena" },
+            { lat: 39.9531, lng: 8.4005, nome: "7. Is Arutas (Sinis)", cat: "spiaggia", info: "Spiaggia (Quarzo)", page: "spiagge.html#sp-7", gmaps: "https://www.google.com/maps/search/?api=1&query=Is+Arutas+Cabras" },
+            { lat: 38.8872, lng: 8.8741, nome: "8. Su Giudeu (Chia)", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-8", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Su+Giudeu+Chia" },
+            { lat: 40.8351, lng: 9.6812, nome: "9. Cala Brandinchi", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", page: "spiagge.html#sp-9", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Brandinchi+San+Teodoro" },
+            { lat: 39.1189, lng: 9.5212, nome: "10. Porto Giunco (Villasimius)", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-10", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+Giunco+Villasimius" },
+            { lat: 39.3736, lng: 8.3789, nome: "11. Cala Domestica", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-11", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Domestica+Buggerru" },
+            { lat: 41.2425, lng: 9.1883, nome: "12. Rena Bianca (Santa Teresa)", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-12", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Rena+Bianca+Santa+Teresa" },
+            { lat: 41.2421, lng: 9.1432, nome: "13. Cala Spinosa (Capo Testa)", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-13", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Spinosa+Capo+Testa" },
+            { lat: 41.0792, lng: 9.5539, nome: "14. Spiaggia di Capriccioli", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-14", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Capriccioli" },
+            { lat: 40.4821, lng: 9.7915, nome: "15. Berchida", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-15", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Berchida" },
+            { lat: 40.8212, lng: 9.6788, nome: "16. Lu Impostu", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", page: "spiagge.html#sp-16", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Lu+Impostu" },
+            { lat: 39.3364, lng: 8.4131, nome: "17. Masua", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-17", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Masua" },
+            { lat: 41.1802, lng: 9.0205, nome: "18. Rena Majore (Aglientu)", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-18", gmaps: "https://www.google.com/maps/search/?api=1&query=Rena+Majore+Aglientu" },
+            { lat: 40.6801, lng: 8.2045, nome: "19. Porto Ferro", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-19", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+Ferro+Sassari" },
+            { lat: 39.2551, lng: 9.5731, nome: "20. Costa Rei", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-20", gmaps: "https://www.google.com/maps/search/?api=1&query=Costa+Rei+Sardegna" },
+            { lat: 40.5843, lng: 8.3152, nome: "21. Maria Pia (Alghero)", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-21", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Maria+Pia+Alghero" },
+            { lat: 40.7388, lng: 8.1481, nome: "22. Argentiera (Sassari)", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-22", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Argentiera+Sassari" },
+            { lat: 40.7812, lng: 9.6741, nome: "23. La Cinta (San Teodoro)", cat: "spiaggia", info: "Spiaggia", page: "spiagge.html#sp-23", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Cinta+San+Teodoro" },
+            { lat: 41.0894, lng: 9.4821, nome: "San Pantaleo", cat: "storia", info: "Borgo Artistico", page: "borghi.html#bs-1", gmaps: "https://www.google.com/maps/search/?api=1&query=San+Pantaleo+Olbia" },
+            { lat: 40.4859, lng: 8.7699, nome: "Nuraghe Santu Antine", cat: "storia", info: "Il Re dei Nuraghi", page: "borghi.html#bs-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Nuraghe+Santu+Antine" },
+            { lat: 40.9152, lng: 8.7131, nome: "Castelsardo & Castello Doria", cat: "storia", info: "Borgo Medievale", page: "borghi.html#bs-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Castelsardo+Castello+Doria" },
+            { lat: 40.5578, lng: 8.3134, nome: "Alghero Centro Storico", cat: "storia", info: "Città Catalana", page: "borghi.html#bs-4", gmaps: "https://www.google.com/maps/search/?api=1&query=Alghero+Centro+Storico" },
+            { lat: 40.2981, lng: 8.4982, nome: "Bosa & Castello Malaspina", cat: "storia", info: "Borgo Multicolore", page: "borghi.html#bs-5", gmaps: "https://www.google.com/maps/search/?api=1&query=Bosa+Castello+Malaspina" },
+            { lat: 40.0601, lng: 8.7303, nome: "Pozzo Sacro Santa Cristina", cat: "storia", info: "Santuario Nuragico", page: "borghi.html#bs-6", gmaps: "https://www.google.com/maps/search/?api=1&query=Pozzo+Sacro+Santa+Cristina" },
+            { lat: 39.8741, lng: 8.4412, nome: "Tharros & San Salvatore", cat: "storia", info: "Area Archeologica", page: "borghi.html#bs-7", gmaps: "https://www.google.com/maps/search/?api=1&query=Tharros+Area+Archeologica" },
+            { lat: 39.3905, lng: 8.5283, nome: "Tempio di Antas", cat: "storia", info: "Tempio Romano-Punico", page: "borghi.html#bs-8", gmaps: "https://www.google.com/maps/search/?api=1&query=Tempio+di+Antas" },
+            { lat: 39.7058, lng: 8.9972, nome: "Su Nuraxi di Barumini", cat: "storia", info: "UNESCO", page: "borghi.html#bs-9", gmaps: "https://www.google.com/maps/search/?api=1&query=Su+Nuraxi+Barumini" },
+            { lat: 40.2155, lng: 9.2829, nome: "Mamoiada (Museo Maschere)", cat: "storia", info: "Mamuthones & Cannonau", page: "borghi.html#bs-10", gmaps: "https://www.google.com/maps/search/?api=1&query=Mamoiada+Museo+delle+Maschere" },
+            { lat: 40.2052, lng: 9.3521, nome: "Orgosolo (Murales)", cat: "storia", info: "Murales Barbagia", page: "borghi.html#bs-11", gmaps: "https://www.google.com/maps/search/?api=1&query=Orgosolo+Murales" },
+            { lat: 40.6312, lng: 9.7198, nome: "Posada & Castello Fava", cat: "storia", info: "Borgo Arroccato", page: "borghi.html#bs-12", gmaps: "https://www.google.com/maps/search/?api=1&query=Posada+Castello+della+Fava" },
+            { lat: 40.2831, lng: 9.6375, nome: "Porto di Cala Gonone", cat: "spiaggia", info: "🛥️ Gommone Golfo Orosei", page: "barche.html#go-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+di+Cala+Gonone" },
+            { lat: 39.3975, lng: 8.4002, nome: "Porto di Buggerru", cat: "spiaggia", info: "🛥️ Gommone Iglesiente", page: "barche.html#go-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+di+Buggerru" },
+            { lat: 40.5902, lng: 8.1685, nome: "Tramariglio / Porto Conte", cat: "spiaggia", info: "🛥️ Gommone Capo Caccia", page: "barche.html#go-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Tramariglio+Porto+Conte" },
+            { lat: 40.2588, lng: 9.6265, nome: "Cala Fuili", cat: "trekking", info: "🛶 Canoa per Cala Luna", page: "barche.html#ca-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Cala+Fuili" },
+            { lat: 39.3364, lng: 8.4131, nome: "Spiaggia di Masua", cat: "trekking", info: "🛶 Canoa Pan di Zucchero", page: "barche.html#ca-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Masua" },
+            { lat: 40.5630, lng: 8.1610, nome: "Cala Dragunara", cat: "trekking", info: "🛶 Canoa Capo Caccia", page: "barche.html#ca-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Dragunara+Capo+Caccia" },
+            { lat: 40.1865, lng: 9.5032, nome: "Gola di Gorropu", cat: "trekking", info: "Canyon Più Profondo", page: "trekking.html#tr-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Gola+di+Gorropu" },
+            { lat: 40.2405, lng: 9.4901, nome: "Villaggio Nuragico Tiscali", cat: "trekking", info: "Dolina Carsica", page: "trekking.html#tr-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Tiscali+Dorgali" },
+            { lat: 39.7225, lng: 8.9890, nome: "Parco Giara di Gesturi", cat: "trekking", info: "Cavallini Selvatici", page: "trekking.html#tr-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Parco+della+Giara+di+Gesturi" },
+            { lat: 39.8701, lng: 9.2285, nome: "Cascata Sa Stiddiosa", cat: "trekking", info: "Oasi d'Acqua Smeraldina", page: "trekking.html#tr-4", gmaps: "https://www.google.com/maps/search/?api=1&query=Sa+Stiddiosa+Seulo" },
+            { lat: 40.0820, lng: 9.6700, nome: "Sentiero Cala Goloritzé", cat: "trekking", info: "Trekking Altopiano Golgo", page: "trekking.html#tr-5", gmaps: "https://www.google.com/maps/search/?api=1&query=Su+Porteddu+Baunei" },
+            { lat: 40.5630, lng: 8.1610, nome: "Trekking Capo Caccia", cat: "trekking", info: "Sentiero Scogliere Bianco", page: "trekking.html#tr-6", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+Conte+Alghero" },
+            { lat: 41.0531, lng: 8.3182, nome: "Parco dell'Asinara", cat: "asinara", info: "Isola-Parco in E-Bike", page: "asinara.html#as-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Reale+Asinara" },
+            { lat: 40.9900, lng: 8.2300, nome: "Fornelli & Carcere 41-bis", cat: "asinara", info: "Molo Sbarco Asinara", page: "asinara.html#as-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Fornelli+Asinara" },
+            { lat: 40.5606, lng: 8.1631, nome: "Capo Caccia (Placche Nord)", cat: "climbing", info: "Trilogia Qatsi, Naqoyqatsi, Sindrione", page: "vie-lunghe.html#cm-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Capo+Caccia+Alghero" },
+            { lat: 39.3321, lng: 8.4101, nome: "Pan di Zucchero (Cinque Mori)", cat: "climbing", info: "Via Lunga Faraglione 133m", page: "vie-lunghe.html#cm-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Pan+di+Zucchero+Masua" },
+            { lat: 40.1083, lng: 9.6894, nome: "Aguglia di Goloritzé", cat: "climbing", info: "Sinfonia dei Mulini a Vento", page: "vie-lunghe.html#cm-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Aguglia+Goloritze" },
+            { lat: 40.2821, lng: 9.6331, nome: "La Poltrona (Cala Gonone)", cat: "climbing", info: "Via Lunghe (5b) & Falesia", page: "vie-lunghe.html#cm-4", gmaps: "https://www.google.com/maps/search/?api=1&query=La+Poltrona+Cala+Gonone" },
+            { lat: 40.2612, lng: 9.5821, nome: "Valle di Surtana", cat: "climbing", info: "L'Alba dei Nuraghi (5a)", page: "vie-lunghe.html#cm-5", gmaps: "https://www.google.com/maps/search/?api=1&query=Valle+di+Surtana+Dorgali" },
+            { lat: 40.2588, lng: 9.6265, nome: "Cala Fuili (Via del Castello)", cat: "climbing", info: "Via Lunga (5b)", page: "vie-lunghe.html#cm-6", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Fuili+Arrampicata" },
+            { lat: 41.2421, lng: 9.1432, nome: "La Turri / Parete della Luna", cat: "climbing", info: "Falesia TRAD su Granito", page: "monotiri.html#cmo-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Valle+della+Luna+Capo+Testa" },
+            { lat: 39.8115, lng: 9.4981, nome: "Canyon Ulassai & Jerzu", cat: "climbing", info: "👑 Mecca Arrampicata Estiva", page: "monotiri.html#cmo-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Ulassai+Canyon" },
+            { lat: 38.9951, lng: 8.3842, nome: "Nido dei Passeri (Sant'Antioco)", cat: "dws", info: "👑 Capitale Deep Water Solo", page: "dws.html#dws-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Nido+dei+Passeri+Sant+Antioco" }
         ];
 
         punti.forEach(p => {
@@ -190,6 +190,10 @@
             `);
         });
     </script>
-    <footer><p>© 2026 Sardegna Expedition | Guida Integrale Pratica</p></footer>
+
+    <footer>
+        <p>© 2026 Sardegna Expedition | Guida Integrale Pratica</p>
+    </footer>
+
 </body>
 </html>
