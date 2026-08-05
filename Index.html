@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sardegna Expedition & Climbing Hub 2026</title>
+    
+    <!-- Leaflet CSS per Mappa Interattiva -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        :root {
+            --primary: #005f73;
+            --secondary: #0a9396;
+            --accent: #ee9b00;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+            --bg-card: #ffffff;
+            --text: #2b2d42;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: #e0f2f1;
+            font-size: 1rem;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .route-banner {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 1rem;
+            font-size: 0.88rem;
+        }
+
+        /* Sticky Navigation - Responsive Horizontal Scroll for Mobile */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        nav a {
+            color: white;
+            padding: 0.85rem 1.1rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--secondary);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.6rem;
+            }
+            nav {
+                flex-direction: row;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                justify-content: flex-start;
+                -webkit-overflow-scrolling: touch;
+                padding: 0 0.3rem;
+            }
+            nav a {
+                padding: 0.75rem 0.9rem;
+                white-space: nowrap;
+                font-size: 0.82rem;
+                flex-shrink: 0;
+            }
+            nav::-webkit-scrollbar {
+                height: 3px;
+            }
+            nav::-webkit-scrollbar-thumb {
+                background: var(--accent);
+                border-radius: 10px;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            scroll-margin-top: 80px;
+        }
+
+        /* Stile Mappa Interattiva e Legenda */
+        #map-container {
+            height: 520px;
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            z-index: 1;
+        }
+
+        .map-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: #f1f5f9;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .map-legend span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .map-legend i {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+
+        .popup-title {
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .popup-category {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            color: var(--dark);
+            margin: 1.6rem 0 1rem 0;
+            font-size: 1.25rem;
+            border-left: 5px solid var(--secondary);
+            padding-left: 0.7rem;
+            scroll-margin-top: 100px;
+        }
+
+        h4 {
+            color: var(--primary);
+            margin: 1.2rem 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        ul, ol {
+            margin-left: 1.3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+        }
+
+        /* Cards */
+        .card-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            padding: 1.3rem;
+            margin-bottom: 1.5rem;
+            scroll-margin-top: 90px;
+        }
+
+        .card-beach { border-left-color: #0284c7; background: #f0f9ff; }
+        .card-history { border-left-color: #dc2626; background: #fef2f2; }
+        .card-trek { border-left-color: #38b000; background: #f0fdf4; }
+        .card-multi { border-left-color: var(--accent); background: #fffdf5; }
+        .card-mono { border-left-color: #2a9d8f; background: #f0fdf4; }
+        .card-trad { border-left-color: #ef4444; background: #fef2f2; }
+        .card-dws { border-left-color: #7209b7; background: #fcf4ff; }
+        .card-boat { border-left-color: #0284c7; background: #f0fdf4; }
+
+        .route-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 0.8rem 0;
+            padding: 0.8rem 0;
+            border-top: 1px dashed var(--border-color);
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 0.88rem;
+        }
+
+        .route-meta span {
+            background: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Buttons & External Links */
+        a.btn-relazione {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            margin-right: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        a.btn-relazione:hover {
+            background: var(--secondary);
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        th, td {
+            padding: 0.8rem 0.9rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) { background-color: #f8fafc; }
+
+        /* Alert & Info Boxes */
+        .alert-box {
+            background-color: #fef2f2;
+            border-left: 5px solid #ef4444;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1.2rem 0;
+        }
+
+        .info-box {
+            background-color: #f0f9ff;
+            border-left: 5px solid #0284c7;
+            color: #075985;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1.2rem 0;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .badge-green { background: #2a9d8f; color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .badge-purple { background: #7209b7; color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .badge-red { background: #ef4444; color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: var(--dark);
+            color: white;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏝️ SARDEGNA EXPEDITION & CLIMBING HUB 2026</h1>
+        <p>Guida Pratica Attività: Spiagge, Borghi, Trekking, Asinara, Gommone vs Canoa, Vie Lunghe & DWS</p>
+        <div class="route-banner">🔄 Itinerario Road-Trip: Arrivo a Olbia (7 Agosto) ➔ Giro dell'Isola in Senso ANTIORARIO</div>
+    </header>
+
+    <nav>
+        <a href="#mappa">🗺️ Mappa Completa</a>
+        <a href="#spiagge">🏖️ 23 Spiagge</a>
+        <a href="#borghi-storia">🏛️ Borghi & Entroterra</a>
+        <a href="#gommone-canoa">🛥️ Gommone vs Canoa</a>
+        <a href="#trekking">🥾 Trekking</a>
+        <a href="#asinara">🚲 Asinara</a>
+        <a href="#climbing-multi">🧗‍♂️ Vie Lunghe</a>
+        <a href="#climbing-mono">🧗‍♀️ Monotiri</a>
+        <a href="#dws">🌊 Water Solo</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- SEZIONE MAPPA INTERATTIVA -->
+        <section id="mappa" class="section">
+            <h2>🗺️ Mappa Interattiva con Tutti i Punti della Guida</h2>
+            <p>Esplora oltre 65+ punti mappati in tutta la Sardegna (inclusi tutti i punti di partenza e gli itinerari per <strong>Gommone</strong> e <strong>Canoa/Kayak</strong>). Clicca sugli spilli per accedere direttamente alle indicazioni su <strong>Google Maps</strong> e alla <strong>descrizione completa nella guida</strong>.</p>
+            
+            <div id="map-container"></div>
+
+            <div class="map-legend">
+                <span><i style="background:#0284c7"></i> 🏖️ Spiagge</span>
+                <span><i style="background:#dc2626"></i> 🏛️ Borghi & Entroterra</span>
+                <span><i style="background:#16a34a"></i> 🥾 Trekking & Cascate</span>
+                <span><i style="background:#0d9488"></i> 🚲 Asinara</span>
+                <span><i style="background:#ee9b00"></i> 🧗 Arrampicata & Falesie</span>
+                <span><i style="background:#7209b7"></i> 🌊 Deep Water Solo</span>
+            </div>
+        </section>
+
+        <!-- SEZIONE 1: SPIAGGE -->
+        <section id="spiagge" class="section">
+            <h2>🏖️ 1. Le Migliori Spiagge della Sardegna (in Ordine di Bellezza)</h2>
+            
+            <div class="info-box">
+                <strong>🌅 REGOLE PER L'ACCESSO LIBERO ALLE SPIAGGE A NUMERO CHIUSO:</strong><br>
+                • <strong>Fascia Serale (Dalle 18:00 in poi):</strong> Nelle spiagge con biglietto/prenotazione, gli steward disattivano i varchi tra le 17:30 e le 18:30. Da quell'ora l'accesso è **libero, gratuito e privo di ticket**.<br>
+                • <strong>Fascia Mattutina (Prima delle 08:00):</strong> Entrando tra le 06:30 e le 07:30 si accede liberamente.<br>
+            </div>
+
+            <div class="card-box card-beach" id="sp-1">
+                <h4>1. Cala Goloritzé (Baunei — Costa Orientale) ⭐⭐⭐⭐⭐</h4>
+                <p>Monumento Naturale UNESCO dominato da una guglia calcarica di 140m e da un arco roccioso. <strong>🎟️ Info Prenotazione:</strong> Numero chiuso (250 pers). Ticket <strong>7,00 €</strong> prenotabile su App <strong>Heart of Sardinia</strong> 72h prima.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Goloritze+Baunei" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-2">
+                <h4>2. Spiaggia de La Pelosa (Stintino — Nord-Ovest) ⭐⭐⭐⭐⭐</h4>
+                <p>Iconica laguna tropicale dal fondale bassissimo. <strong>🎟️ Info Prenotazione:</strong> Numero chiuso (3,50 €) dal 1° Giugno al 31 Ottobre (08-18). Stuoia rigida obbligatoria. <em>Libera dopo le 18 e prima delle 8.</em></p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Pelosa+Stintino" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+                <a href="https://spiaggialapelosa.it/" target="_blank" class="btn-relazione">🌐 Sito Prenotazione</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-3">
+                <h4>3. Cala Mariolu (Baunei — Costa Orientale) ⭐⭐⭐⭐⭐</h4>
+                <p>Arenile di piccoli sassolini di calcare bianco tondo (*is pispilis*). <strong>🎟️ Info Prenotazione:</strong> Contributo ecologico di sbarco (1,00 €) dai battelli.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Mariolu+Baunei" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-4">
+                <h4>4. Spiaggia di Tuerredda (Teulada — Sud) ⭐⭐⭐⭐⭐</h4>
+                <p>Insenatura caraibica riparata dai venti. <strong>🎟️ Info Prenotazione:</strong> Numero chiuso a 1.100 persone/giorno. <em>Accesso libero e gratuito ogni giorno dopo le 18:00 e prima delle 08:00.</em></p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Tuerredda" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+                <a href="https://tuerredda.it/" target="_blank" class="btn-relazione">🌐 Sito Info</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-5">
+                <h4>5. Spiaggia di Cala Luna (Baunei / Dorgali — Costa Orientale) ⭐⭐⭐⭐⭐</h4>
+                <p>Una striscia di sabbia dorata tra mare e uno stagno, famosa per i 6 grottoni naturali. Accesso libero in battello o trekking.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Luna+Dorgali" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-6">
+                <h4>6. Spiaggia del Principe (Arzachena — Costa Smeralda) ⭐⭐⭐⭐★</h4>
+                <p>La spiaggia preferita dall'Aga Khan. Perfetta per il primo bagno appena sbarcati dal traghetto delle 16:00 ad Olbia. Accesso libero, parcheggio a pagamento.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+del+Principe+Arzachena" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-7">
+                <h4>7. Spiaggia di Is Arutas (Cabras — Penisola del Sinis) ⭐⭐⭐⭐★</h4>
+                <p>La "spiaggia dei chicchi di riso": granelli di quarzo rosa e verde. Accesso libero (vietato rubare il quarzo).</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Is+Arutas+Cabras" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-8">
+                <h4>8. Spiaggia di Su Giudeu (Chia / Domus de Maria — Sud) ⭐⭐⭐⭐★</h4>
+                <p>Sabbia dorata con dune alte 20 metri e fenicotteri nello stagno retrostante. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Su+Giudeu+Chia" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-9">
+                <h4>9. Cala Brandinchi "La Piccola Tahiti" (San Teodoro — Nord-Est) ⭐⭐⭐⭐★</h4>
+                <p>Fondale bassissimo per decine di metri. <strong>🎟️ Info Prenotazione:</strong> Numero chiuso (2,00 €) dal 1° Giugno al 30 Settembre (08-18). <em>Libera dopo le 18:00 e prima delle 08:00.</em></p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Brandinchi+San+Teodoro" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-10">
+                <h4>10. Spiaggia di Porto Giunco (Villasimius — Sud-Est) ⭐⭐⭐⭐★</h4>
+                <p>Lingua di sabbia bianca con sfumature rosa sormontata dalla Torre Aragonese. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Porto+Giunco+Villasimius" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-11">
+                <h4>11. Spiaggia di Cala Domestica (Buggerru — Sud-Ovest) ⭐⭐⭐⭐★</h4>
+                <p>Fiordo maestoso racchiuso tra alte falesie minerarie e antica galleria sulla roccia. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Domestica+Buggerru" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-12">
+                <h4>12. Spiaggia di Rena Bianca (Santa Teresa Gallura — Nord) ⭐⭐⭐⭐★</h4>
+                <p>Sabbia chiarissima e sfumature rosa, affacciata sulle scogliere della Corsica. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Rena+Bianca+Santa+Teresa" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-13">
+                <h4>13. Cala Spinosa — Capo Testa (Santa Teresa Gallura — Nord) ⭐⭐⭐⭐★</h4>
+                <p>Insenatura selvaggia incastonata tra giganteschi massi di granito scolpiti dal vento. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Spinosa+Capo+Testa" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-14">
+                <h4>14. Spiaggia di Capriccioli (Arzachena — Costa Smeralda) ⭐⭐⭐⭐☆</h4>
+                <p>Due piccole calette divise da rocce granitiche e macchia di ginepri. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Capriccioli" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-15">
+                <h4>15. Spiaggia di Berchida (Siniscola — Costa Orientale) ⭐⭐⭐⭐☆</h4>
+                <p>Selvaggia e incontaminata: chilometri di sabbia grigio-chiara ricoperta da dune e ginepri. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Berchida" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-16">
+                <h4>16. Spiaggia di Lu Impostu (San Teodoro — Nord-Est) ⭐⭐⭐⭐☆</h4>
+                <p>Gemella di Brandinchi. <strong>🎟️ Info Prenotazione:</strong> Numero chiuso combinato (2,00 €). <em>Libera dopo le 18:00.</em></p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Lu+Impostu" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-17">
+                <h4>17. Spiaggia di Masua (Iglesias — Sud-Ovest) ⭐⭐⭐⭐☆</h4>
+                <p>Affacciata sul monumento naturale del Pan di Zucchero. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Masua" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-18">
+                <h4>18. Spiaggia di Rena Majore (Aglientu — Nord) ⭐⭐⭐⭐☆</h4>
+                <p>Grande golfo spazzato dal maestrale, celebre per le sue onde e tramonti spettacolari. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Rena+Majore+Aglientu" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-19">
+                <h4>19. Spiaggia di Porto Ferro (Sassari / Alghero — Nord-Ovest) ⭐⭐⭐⭐☆</h4>
+                <p>Sabbia rossastra e tre torri avvistamento spagnole. Amata dai surfisti. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Porto+Ferro+Sassari" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-20">
+                <h4>20. Spiaggia di Costa Rei (Muravera — Sud-Est) ⭐⭐⭐⭐☆</h4>
+                <p>Litorale lunghissimo di sabbia bianca dorata e mare poco profondo. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Costa+Rei+Sardegna" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-21">
+                <h4>21. Spiaggia di Maria Pia (Alghero — Nord-Ovest) ⭐⭐⭐⭐☆</h4>
+                <p>Spiaggia cittadina ad Alghero con dune di sabbia candida ombreggiate da una fresca pineta. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Maria+Pia+Alghero" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-22">
+                <h4>22. Spiaggia dell'Argentiera (Sassari — Nord-Ovest) ⭐⭐⭐⭐☆</h4>
+                <p>Situata di fronte ai fabbricati minerari dismessi in legno dell'Argentiera. Accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Argentiera+Sassari" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-23">
+                <h4>23. Spiaggia La Cinta (San Teodoro — Nord-Est) ⭐⭐⭐⭐☆</h4>
+                <p>Sottile lingua di sabbia bianca lunga oltre 5 km, laguna con fenicotteri rosa. Ampio accesso libero.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Cinta+San+Teodoro" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+        </section>
+
+        <!-- SEZIONE BORGHI E STORIA -->
+        <section id="borghi-storia" class="section">
+            <h2>🏛️ 2. Borghi, Castelli, Siti Archeologici & Entroterra</h2>
+
+            <div class="card-box card-history" id="bs-1">
+                <h4>1. Borgo di San Pantaleo (Gallura — Nord-Est)</h4>
+                <p>Affascinante borgo artistico gallurese con casette in pietra incastonato tra i giganteschi picchi di granito roccioso.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=San+Pantaleo+Olbia" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-2">
+                <h4>2. Nuraghe Santu Antine (Torralba — Entroterra Nord)</h4>
+                <p>Soprannominato "Il Re dei Nuraghi", imponente e ben conservato (XVI sec a.C.).</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Nuraghe+Santu+Antine" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-3">
+                <h4>3. Borgo di Castelsardo & Castello dei Doria (Nord)</h4>
+                <p>Abbarbicato su un promontorio a picco sul mare e dominato dal Castello dei Doria del XII secolo.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Castelsardo+Castello+Doria" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-4">
+                <h4>4. Alghero (Centro Storico Catalano & Bastioni)</h4>
+                <p>La "Barceloneta" della Sardegna: bastioni spagnoli sul mare e vicoli in ciottoli.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Alghero+Centro+Storico" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-5">
+                <h4>5. Bosa & Castello Malaspina (Ovest)</h4>
+                <p>Borgo multicolore adagiato lungo il fiume Temo. Sulla cima svetta il Castello Malaspina del 1112.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Bosa+Castello+Malaspina" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-6">
+                <h4>6. Pozzo Sacro di Santa Cristina (Paulilatino — Entroterra Ovest)</h4>
+                <p>Capolavoro di ingegneria nuragica dedicato al culto dell'acqua, perfettamente orientato alle fasi lunari.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Pozzo+Sacro+Santa+Cristina" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-7">
+                <h4>7. Area Archeologica di Tharros & San Salvatore (Sinis / Ovest)</h4>
+                <p>Tharros è un'antica città fenicio-punica. A pochi chilometri sorge San Salvatore di Sinis (villaggio Western).</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Tharros+Area+Archeologica" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-8">
+                <h4>8. Tempio di Antas (Fluminimaggiore — Sud-Ovest)</h4>
+                <p>Suggestivo tempio punico-romano dedicato al dio *Sid Addir Babai*, in una valle di sughere secolari.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Tempio+di+Antas" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-9">
+                <h4>9. Complesso Nuragico "Su Nuraxi" di Barumini (UNESCO)</h4>
+                <p>Il monumento nuragico più imponente e meglio conservato al mondo, patrimonio mondiale UNESCO.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Su+Nuraxi+Barumini" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-10">
+                <h4>10. Mamoiada & Museo delle Maschere (Barbagia Interna)</h4>
+                <p>Cuore folk della Sardegna, celebre per i *Mamuthones* e per la produzione del vino Cannonau.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Mamoiada+Museo+delle+Maschere" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-11">
+                <h4>11. Orgosolo & I Murales della Barbagia</h4>
+                <p>Paese famoso per le centinaia di dipinti murali a carattere politico, sociale e storico.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Orgosolo+Murales" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-history" id="bs-12">
+                <h4>12. Borgo di Posada & Castello della Fava (Nord-Est)</h4>
+                <p>Antichissimo borgo arroccato su una rupe calcarea dominata dalla torre del Castello (XIII secolo).</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Posada+Castello+della+Fava" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+        </section>
+
+        <!-- SEZIONE 3: NOLEGGIO GOMMONE VS CANOA / KAYAK -->
+        <section id="gommone-canoa" class="section">
+            <h2>🛥️ 3. Noleggio Gommone vs Canoa / Kayak per 2 Persone (Speciale Agosto)</h2>
+            
+            <p>Guida completa per scegliere il mezzo migliore per esplorare scogliere a picco, archi di roccia, grotte marine e calette nascoste durante il tuo viaggio dall'7 al 22 Agosto.</p>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-bottom: 1.5rem;">
+                
+                <!-- GOMMONE CARD -->
+                <div class="card-box card-boat" style="margin-bottom:0;">
+                    <h4>🛥️ Gommone 40 CV (Senza Patente)</h4>
+                    <p><strong>Costo Agosto (Alta Stagione):</strong> 220 € – 320 € / giorno intero.</p>
+                    <p><strong>Costi Extra:</strong> Benzina a parte (~30-50€), cauzione (100-200€), ecotassa sbarco (1-3€/pers).</p>
+                    <p><strong>Pro:</strong> Permette di coprire decine di km di costa in un giorno solo (es. tutto il Golfo di Orosei da Cala Gonone a Goloritzé).</p>
+                    <p><strong>Contro:</strong> Non può superare le boe dei bagnanti (vietato avvicinarsi a meno di 200-300m dalle spiagge a motore acceso).</p>
+                </div>
+
+                <!-- CANOA CARD -->
+                <div class="card-box card-trek" style="margin-bottom:0;">
+                    <h4>🛶 Canoa / Kayak Doppio / SUP</h4>
+                    <p><strong>Costo Agosto:</strong> 40 € – 60 € / giorno intero (o 20-30 € mezza giornata).</p>
+                    <p><strong>Costi Extra:</strong> Nessun carburante. Sacca stagna (5-10€) caldamente consigliata.</p>
+                    <p><strong>Pro:</strong> Totale libertà! Entri *dentro* grotte strette, attraversi archi naturali e sbarchi direttamente sulla sabbia.</p>
+                    <p><strong>Contro:</strong> Raggio d'azione limitato alla forza delle tue braccia (max 8-12 km A/R per giornata).</p>
+                </div>
+
+            </div>
+
+            <div class="alert-box">
+                <strong>⚠️ REGOLE TASSATIVE PER AGOSTO (7 - 22 AGOSTO):</strong><br>
+                1. <strong>PRENOTAZIONE IN ANTICIPO:</strong> Tra il 7 e il 20 agosto sia i gommoni che i kayak vanno esauriti con giorni d'anticipo. Riserva il tuo mezzo almeno 3-5 giorni prima.<br>
+                2. <strong>USCITA MATTUTINA IN CANOA:</strong> Il mare è olio dalle 08:00 alle 12:30. Nel pomeriggio sale spesso il vento di termica o il maestrale, rendendo la pagaia più faticosa.<br>
+                3. <strong>CORRIDOI DI LANCIO GOMMONE:</strong> Nelle cale famose (Cala Mariolu, Cala Luna), entra a motore spento/minimo nei corridoi delimitati dalle boe, scarica il passeggero e riparti ad ancorare fuori a 200m per poi tornare a nuoto.
+            </div>
+
+            <h3>🛥️ I 3 Migliori Itinerari al Mondo per il GOMMONE (40 CV senza patente):</h3>
+
+            <div class="card-box card-boat" id="go-1">
+                <h4>1. Porto di Cala Gonone ➔ Golfo di Orosei Completo (30 km A/R)</h4>
+                <p><strong>Percorso:</strong> Partenza dal Porto di Cala Gonone ➔ Cala Luna ➔ Grotta del Bue Marino ➔ Grotta del Fico ➔ Piscine di Venere ➔ Cala Biriola ➔ Cala Mariolu ➔ Cala dei Gabbiani ➔ Vista Arco di Cala Goloritzé.</p>
+                <p><strong>Punti di Forza:</strong> Falesie calcaree di 400m a picco, acque turchesi e tutte le cale più famose del mondo in un'unica giornata.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Porto+di+Cala+Gonone" target="_blank" class="btn-relazione">📍 Partenza dal Porto di Cala Gonone su Maps</a>
+            </div>
+
+            <div class="card-box card-boat" id="go-2">
+                <h4>2. Porto di Buggerru / Masua ➔ Pan di Zucchero & Scogliere dell'Iglesiente (15 km A/R)</h4>
+                <p><strong>Percorso:</strong> Partenza dal Porto di Buggerru o dalla Spiaggia di Masua ➔ Faraglione Pan di Zucchero (133m) ➔ Attraversamento in gommone del tunnel roccioso naturale sotto il faraglione ➔ Porto Flavia ➔ Grotta Sardegna ➔ Cala Domestica.</p>
+                <p><strong>Punti di Forza:</strong> Navigazione tra le scogliere rosse minerarie più selvagge e fotografate del Sud-Ovest.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Porto+di+Buggerru" target="_blank" class="btn-relazione">📍 Partenza dal Porto di Buggerru su Maps</a>
+            </div>
+
+            <div class="card-box card-boat" id="go-3">
+                <h4>3. Tramariglio / Porto Conte ➔ Scogliere di Capo Caccia & Isola Foradada (18 km A/R)</h4>
+                <p><strong>Percorso:</strong> Partenza dal porticciolo di Tramariglio (Porto Conte / Alghero) ➔ Scogliere calcaree bianche di Capo Caccia ➔ Isola della Prarola ➔ Cala Dragunara ➔ Grotta di Nettuno (vista mare) ➔ Arco dell'Isola Foradada.</p>
+                <p><strong>Punti di Forza:</strong> Falesie imponenti a picco sul blu abisso dell'Area Marina Protetta.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Tramariglio+Porto+Conte" target="_blank" class="btn-relazione">📍 Partenza da Tramariglio / Porto Conte su Maps</a>
+            </div>
+
+            <h3>🚣‍♂️ I 3 Migliori Itinerari al Mondo per la CANOA / KAYAK:</h3>
+
+            <div class="card-box card-trek" id="ca-1">
+                <h4>1. Cala Fuili ➔ Grotta Bue Marino ➔ Cala Luna (Golfo di Orosei)</h4>
+                <p>Noleggia la canoa a Cala Gonone o direttamente a Cala Fuili. Costeggia le falesie calcaree verticali alte 300m, pagaia dentro l'ingresso della Grotta del Bue Marino e sbarca trionfalmente sotto gli imponenti grottoni di Cala Luna.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Cala+Fuili" target="_blank" class="btn-relazione">📍 Partenza da Cala Fuili su Maps</a>
+            </div>
+
+            <div class="card-box card-trek" id="ca-2">
+                <h4>2. Spiaggia di Masua ➔ Pan di Zucchero ➔ Porto Flavia (Iglesiente / Sud-Ovest)</h4>
+                <p>Il percorso più spettacolare: noleggia il kayak sulla spiaggia di Masua, attraversa a pagaia il **tunnel/arco naturale gigante al centro del Pan di Zucchero** (alto 133m) e naviga sotto le rovine minerarie di Porto Flavia sospese sulla roccia.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Masua" target="_blank" class="btn-relazione">📍 Partenza da Masua su Maps</a>
+            </div>
+
+            <div class="card-box card-trek" id="ca-3">
+                <h4>3. Cala Dragunara ➔ Capo Caccia & Punta Giglio (Alghero / Nord-Ovest)</h4>
+                <p>Pagaia sotto le bianchissime falesie calcaree di Capo Caccia ed entra negli anfratti marini limpidi e profondi della riserva di Porto Conte.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Dragunara+Capo+Caccia" target="_blank" class="btn-relazione">📍 Partenza da Cala Dragunara su Maps</a>
+            </div>
+        </section>
+
+        <!-- SEZIONE 4: TREKKING & CASCATE -->
+        <section id="trekking" class="section">
+            <h2>🥾 4. Attività: I Trekking, Le Cascate & Le Escursioni a Piedi</h2>
+
+            <div class="card-box card-trek" id="tr-1">
+                <h3>1. Gola di Gorropu — Urzulei / Dorgali (Supramonte)</h3>
+                <p>Il canyon più profondo d'Europa con pareti calcaree rosse e bianche alte oltre 500m. <strong>Dislivello:</strong> ~600m. <strong>Tempo:</strong> 4-5 ore A/R.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Gola+di+Gorropu" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-trek" id="tr-2">
+                <h3>2. Villaggio Nuragico di Tiscali — Dorgali / Oliena</h3>
+                <p>Risalendo la Valle di Oddoene si penetra all'interno di una dolina crollata, antico rifugio nuragico segreto. <strong>Dislivello:</strong> ~400m. <strong>Tempo:</strong> 3,5-4 ore A/R.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Tiscali+Dorgali" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-trek" id="tr-3">
+                <h3>3. Parco della Giara di Gesturi (Sarcidano — Entroterra Sud)</h3>
+                <p>Altopiano basaltico pianeggiante ricoperto di boschi di sughere, dove vivono allo stato brado gli ultimi cavallini selvatici della Giara.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Parco+della+Giara+di+Gesturi" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-trek" id="tr-4">
+                <h3>4. Cascata di Sa Stiddiosa — Seulo / Gadoni (Barbagia Interna)</h3>
+                <p>Una falesia rocciosa gocciola ininterrottamente creando una piscina naturale verde smeraldo.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Sa+Stiddiosa+Seulo" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-trek" id="tr-5">
+                <h3>5. Sentiero per Cala Goloritzé — Altopiano del Golgo (Baunei)</h3>
+                <p>Ridiscende la gola del Bacu Goloritzé fino al mare turchese. Obbligo di scarponcini. <strong>Dislivello:</strong> 470m. <strong>Tempo:</strong> 1h30m discesa / 2h00m salita.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Su+Porteddu+Baunei" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-trek" id="tr-6">
+                <h3>6. Sentiero di Capo Caccia & Promontorio di Porto Conte — Alghero</h3>
+                <p>Trekking panoramico a picco sulle scogliere bianche vista mare aperto del Golfo di Porto Conte. <strong>Dislivello:</strong> ~200m. <strong>Tempo:</strong> 2,5 ore A/R.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Porto+Conte+Alghero" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+        </section>
+
+        <!-- SEZIONE 5: ASINARA -->
+        <section id="asinara" class="section">
+            <h2>🚲 5. Attività: Isola dell'Asinara (E-Bike, Autonomia & Pacchetti)</h2>
+
+            <div class="card-box card-accent" id="as-1">
+                <h3>🔋 Gestione Batteria E-Bike Modello EB1S (50 km A/R)</h3>
+                <p>Si imbarca la bici da Fornelli. Portare caricabatterie nello zaino, si ricarica ai bar di Cala d'Oliva o Cala Reale (1.5h). Vietati mezzi a motore privati.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Fornelli+Asinara" target="_blank" class="btn-relazione">📍 Molo di Fornelli</a>
+            </div>
+
+            <div class="card-box" id="as-2">
+                <h3>📦 Pacchetti Tour Organizzati (Da Stintino)</h3>
+                <ul>
+                    <li><strong>Jeep 4x4:</strong> 70-85€ (Ingressi carceri e soste inclusi)</li>
+                    <li><strong>Bus/Trenino:</strong> 55-65€</li>
+                    <li><strong>Barca a Vela:</strong> 100-130€ (Snorkeling e sbarco Fornelli)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEZIONE 6: CLIMBING VIE LUNGHE (MULTIPITCH) -->
+        <section id="climbing-multi" class="section">
+            <h2>🧗‍♂️ 6. Attività: Arrampicata Vie di Più Tiri (Multipitch < 5c / 6a)</h2>
+
+            <div class="info-box">
+                💡 <strong>Risorsa Idee Vie Lunghe in Sardegna:</strong> Guida generale panoramica sulle multipitch sarde: 
+                <a href="https://climbingsardinia.com/cosa-fare/arrampicata-vie-lunghe-sardegna/" target="_blank" class="btn-relazione">🔗 ClimbingSardinia — Vie Lunghe in Sardegna</a>
+            </div>
+
+            <!-- CAPO CACCIA -->
+            <div class="card-box card-multi" id="cm-1">
+                <h3>📍 Capo Caccia (Alghero / Nord-Ovest) — Placche Nord (3 Vie Max 5b)</h3>
+                <p>Placche calcaree stupende a picco sul mare con gradi contenuti (max 5b).</p>
+                <p><strong>Elenco Vie Capo Caccia per Difficoltà:</strong><br>
+                <a href="https://www.camptocamp.org/routes?act=rock_climbing&crtyp=multi&limit=30&a=14477&sort=rock_free_rating" target="_blank" class="btn-relazione">🔗 Camptocamp — Elenco Vie Capo Caccia</a></p>
+
+                <h4 style="margin-top:1rem;">Le 3 Vie Classiche Consigliate:</h4>
+                <ul>
+                    <li><strong>1. Trilogia Qatsi:</strong> Via panoramica e plaisir su calcare compatto vista mare. <a href="https://www.gulliver.it/itinerari/capo-caccia-placche-nord-trilogia-qatsi/" target="_blank">📖 Scheda Gulliver</a></li>
+                    <li><strong>2. Naqoyqatsi:</strong> Salita logica su placca e gocce aperte sul golfo. <a href="https://www.camptocamp.org/routes/1052194/fr/capo-caccia-naqoyqatsi" target="_blank">📖 Scheda Camptocamp</a></li>
+                    <li><strong>3. Sindrione:</strong> Via classica con soste comode ed arrampicata mai faticosa. <a href="https://www.gulliver.it/itinerari/capo-caccia-placche-nord-sindrione/" target="_blank">📖 Scheda Gulliver</a></li>
+                </ul>
+            </div>
+
+            <!-- PAN DI ZUCCHERO -->
+            <div class="card-box card-multi" id="cm-2">
+                <h3>📍 Via dei Cinque Mori — Pan di Zucchero (Masua)</h3>
+                <div class="route-meta">
+                    <span><strong>Grado Max:</strong> 5c (5a obbl.)</span>
+                    <span><strong>Sviluppo:</strong> 133m (4 tiri)</span>
+                    <span><strong>Accesso:</strong> In gommone da Masua</span>
+                </div>
+                <p>Faraglione staccato alto 133m. Si raggiunge via mare in gommone; la via sale lungo la parete Ovest su calcare lavorato dalle gocce marine.</p>
+                <a href="https://www.gulliver.it/itinerari/pan-di-zucchero-via-dei-cinque-mori/" target="_blank" class="btn-relazione">📖 Scheda Pan di Zucchero</a>
+            </div>
+
+            <!-- GOLORITZE -->
+            <div class="card-box card-multi" id="cm-3">
+                <h3>📍 Sinfonia dei Mulini a Vento — Aguglia di Goloritzé</h3>
+                <div class="route-meta">
+                    <span><strong>Grado Max:</strong> 6b (5c obbl.)</span>
+                    <span><strong>Sviluppo:</strong> 140m (5 tiri)</span>
+                </div>
+                <p>La via d'accesso classica sul monolito simbolo della Sardegna. Scalata su gocce spettacolari con calate nel vuoto dalla vetta sul mare turchese.</p>
+                <a href="https://www.planetmountain.com/it/arrampicata/sardegna/baunei/aguglia-di-goloritze.html" target="_blank" class="btn-relazione">📖 Scheda Aguglia Goloritzé</a>
+            </div>
+
+            <!-- 5 VIE LE POLTRONE E GONONE -->
+            <div class="card-box card-multi" id="cm-4">
+                <h4>1. Via delle Poltrone — La Poltrona (Cala Gonone)</h4>
+                <div class="route-meta">
+                    <span><strong>Grado Max:</strong> 5b (5a obbligatorio)</span>
+                    <span><strong>Sviluppo:</strong> ~120 metri (4 tiri)</span>
+                    <span><strong>Ombra Estiva:</strong> In ombra dalle 13:30/14:00 in poi</span>
+                </div>
+                <p><strong>Roccia & Stile:</strong> Placca grigia spaziale, ricca di gocce, buchi e vaschette. Arrampicata d'equilibrio e di piedi, mai faticosa sulle braccia.</p>
+                <p><strong>Discesa:</strong> Calate in corda doppia lungo la via (oppure a piedi per comodo sentierino di rientro).</p>
+                <a href="https://www.gulliver.it/itinerari/poltrone-via-delle/" target="_blank" class="btn-relazione">📖 Scheda Via delle Poltrone</a>
+            </div>
+
+            <div class="card-box card-multi" id="cm-5">
+                <h4>2. L’Alba dei Nuraghi — Valle di Surtana (Dorgali)</h4>
+                <div class="route-meta">
+                    <span><strong>Grado Max:</strong> 5a (4c continuo)</span>
+                    <span><strong>Sviluppo:</strong> ~130 metri (4 tiri)</span>
+                    <span><strong>Ombra Estiva:</strong> Ombra alternata nella gola, sempre ventilata</span>
+                </div>
+                <p><strong>Roccia & Stile:</strong> Incastonata in una gola selvaggia del Supramonte. È probabilmente la via lunga facile più bella e godibile di tutto l'entroterra. Arrampicata intuitiva su calcare ruvidissimo e mai unto lungo una linea di placche e fessure molto logica.</p>
+                <p><strong>Discesa:</strong> A piedi lungo il sentiero sommitale o con comode doppie.</p>
+                <a href="https://www.gulliver.it/itinerari/alba-dei-nuraghi-lalba-dei-nuraghi/" target="_blank" class="btn-relazione">📖 Scheda L'Alba dei Nuraghi</a>
+            </div>
+
+            <div class="card-box card-multi" id="cm-6">
+                <h4>3. Via del Castello — Cala Fuili</h4>
+                <div class="route-meta">
+                    <span><strong>Grado Max:</strong> 5b</span>
+                    <span><strong>Sviluppo:</strong> ~75 metri (3 tiri)</span>
+                    <span><strong>Ombra Estiva:</strong> Ombra la mattina o nel tardo pomeriggio</span>
+                </div>
+                <p><strong>Roccia & Stile:</strong> Si trova sulla parete rocciosa che cinge la gola di Cala Fuili, a pochissimi minuti di cammino dal mare. Calcare compatto a gocce e muretti verticali con bellissima vista che si apre sul mare a ogni sosta.</p>
+                <p><strong>Discesa:</strong> Breve camminata o doppie sulla via.</p>
+                <a href="https://www.gulliver.it/itinerari/castello-via-del/" target="_blank" class="btn-relazione">📖 Scheda Via del Castello</a>
+            </div>
+
+            <div class="card-box card-multi" id="cm-7">
+                <h4>4. Via del Sass de Surtana (Spigolo Sud) — Valle di Surtana</h4>
+                <div class="route-meta">
+                    <span><strong>Grado Max:</strong> 5b/5c (singoli passaggi ben protetti)</span>
+                    <span><strong>Sviluppo:</strong> ~100 metri (3 o 4 tiri)</span>
+                </div>
+                <p><strong>Roccia & Stile:</strong> Una via elegante che sale lungo lo spigolo di una torre di calcare all'interno della valle. Arrampicata molto aerea ed emozionante ma sempre su appigli generosi. Soste comode sui terrazzini naturali dello spigolo.</p>
+                <p><strong>Discesa:</strong> In corda doppia.</p>
+                <a href="https://www.gulliver.it/itinerari/sass-de-surtana-spigolo-sud/" target="_blank" class="btn-relazione">📖 Scheda Spigolo Sud Surtana</a>
+            </div>
+
+            <div class="card-box card-multi" id="cm-8">
+                <h4>5. Placca del Budinetto (Vie varie) — Monte Irveri (Cala Gonone)</h4>
+                <div class="route-meta">
+                    <span><strong>Grado Max:</strong> 5a / 5b</span>
+                    <span><strong>Sviluppo:</strong> ~110 metri (3 o 4 tiri)</span>
+                    <span><strong>Ombra Estiva:</strong> In ombra durante tutta la mattina</span>
+                </div>
+                <p><strong>Roccia & Stile:</strong> Situata sopra la strada panoramica che porta a Cala Gonone (prima del paese). Placca appoggiata a gocce, perfetta per prendere confidenza con la manovra delle soste in via lunga senza l'ansia del vuoto sotto i piedi.</p>
+                <p><strong>Discesa:</strong> A piedi o in doppia.</p>
+                <a href="https://www.gulliver.it/itinerari/budinetto-placca-del/" target="_blank" class="btn-relazione">📖 Scheda Budinetto</a>
+            </div>
+        </section>
+
+        <!-- SEZIONE 7: CLIMBING FALESIE MONOTIRI -->
+        <section id="climbing-mono" class="section">
+            <h2>🧗‍♀️ 7. Attività: Arrampicata Falesie Monotiri & TRAD</h2>
+
+            <div class="card-box card-trad" id="cmo-1">
+                <h3>📍 La Turri / Parete della Luna (Capo Testa) <span class="badge-red">🔨 TRAD</span></h3>
+                <p>Falesia storica dedicata all'arrampicata <strong>TRAD</strong> a nut e friend. Conta 18 vie su granito spettacolare a fessure (es. <em>Parete Nord-Ovest</em> a 35m, grado 5a/6a).</p>
+                <a href="https://www.thecrag.com/it/arrampicata/italy/sardinia/capo-testa/area/3096866232" target="_blank" class="btn-relazione">🔗 Scheda La Turri / Capo Testa su theCrag</a>
+            </div>
+
+            <div class="card-box card-mono" id="cmo-2">
+                <h3>📍 Sud-Ovest: Masua, Domusnovas & Buggerru</h3>
+                <p>Falesie storiche: <strong>Castello dell'Iride (Masua)</strong> di fronte al faraglione; <strong>Domusnovas</strong> (+1000 vie su calcare perfetto); <strong>Canyon di Buggerru</strong> a ridosso del mare.</p>
+            </div>
+
+            <div class="card-box card-mono card-cool" id="cmo-3">
+                <h3>📍 Ogliastra Interna: Ulassai & Jerzu <span class="badge-green">👑 Mecca Estiva</span></h3>
+                <p>A 800m di altitudine: <strong>Canyon di Ulassai</strong> e <strong>Castello di Quirra (Jerzu)</strong>. È la falesia estiva per eccellenza: si scala sempre all'ombra e al fresco ad agosto (5c-8b).</p>
+            </div>
+
+            <div class="card-box card-mono" id="cmo-4">
+                <h3>📍 Costa Est: Falesie Classiche (< 6a)</h3>
+                <ul>
+                    <li><strong>La Poltrona / Budinetto (Gonone):</strong> Placca d'aderenza grigia (ombra pomeriggio).</li>
+                    <li><strong>Cala Fuili:</strong> Scalata dalla spiaggia nei settori Pederiva e Ferry.</li>
+                    <li><strong>Buchi Arta & S'Atta Ruja (Dorgali):</strong> Pareti a buchi e continuità immerse nei boschi o vicino ai tornanti panoramici.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEZIONE 8: DEEP WATER SOLO (DWS) -->
+        <section id="dws" class="section">
+            <h2>🌊 8. Attività: Deep Water Solo (DWS)</h2>
+            <p>Arrampicata slegati direttamente sul mare. Richiede magnesite liquida, dry-bag per gommoni/SUP e verifica del fondale preventivo.</p>
+
+            <div class="card-box card-dws" id="dws-1">
+                <h3>1. Capo Caccia & Cala Dragunara (Alghero)</h3>
+                <p>Traversi lunghissimi a pelo d'acqua o linee verticali fino a 15-20 metri d'altezza su mare profondo.</p>
+            </div>
+
+            <div class="card-box card-dws" id="dws-2">
+                <h3>2. Nido dei Passeri — Isola di Sant'Antioco <span class="badge-purple">👑 Capitale DWS</span></h3>
+                <p>Presa eccezionale a grandi vasche e buchi con cadute in acqua profonda. Comode cengie basse per la risalita. Accesso facilissimo a piedi.</p>
+            </div>
+
+            <div class="card-box card-dws" id="dws-3">
+                <h3>3. Cala Luna & Grotta del Bue Marino (Golfo di Orosei)</h3>
+                <p>Le arcate di Cala Luna e le insenature del Bue Marino offrono tetti strapiombanti eccezionali.</p>
+            </div>
+
+            <div class="card-box card-dws" id="dws-4">
+                <h3>4. Cala Biriola & Grotta del Fico (Baunei)</h3>
+                <p>Falesie verticali di calcare purissimo che consentono salite esposte con caduta in mare smeraldino.</p>
+            </div>
+
+            <div class="card-box card-dws" id="dws-5">
+                <h3>5. Capo Testa & Valle della Luna (Gallura)</h3>
+                <p>Problemi boulder di Water Solo su blocchi di granito che si tuffano in mare con tuffi in acqua trasparente.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Script Leaflet.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map-container').setView([40.1000, 9.1000], 8);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        function getCustomIcon(cat) {
+            let color, emoji;
+            switch(cat) {
+                case 'spiaggia': color = '#0284c7'; emoji = '🏖️'; break;
+                case 'storia': color = '#dc2626'; emoji = '🏛️'; break;
+                case 'trekking': color = '#16a34a'; emoji = '🥾'; break;
+                case 'asinara': color = '#0d9488'; emoji = '🚲'; break;
+                case 'climbing': color = '#ee9b00'; emoji = '🧗'; break;
+                case 'dws': color = '#7209b7'; emoji = '🌊'; break;
+                default: color = '#1d3557'; emoji = '📍';
+            }
+            return L.divIcon({
+                className: 'custom-pin',
+                html: `<div style="background-color:${color}; width:28px; height:28px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center; border:2px solid white; box-shadow:0 2px 5px rgba(0,0,0,0.3);"><span style="transform:rotate(45deg); font-size:13px;">${emoji}</span></div>`,
+                iconSize: [28, 28],
+                iconAnchor: [14, 28],
+                popupAnchor: [0, -28]
+            });
+        }
+
+        const punti = [
+            // 🏖️ SPIAGGE
+            { lat: 40.1083, lng: 9.6894, nome: "1. Cala Goloritzé", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", anchor: "#sp-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Goloritze+Baunei" },
+            { lat: 40.9658, lng: 8.2125, nome: "2. La Pelosa (Stintino)", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", anchor: "#sp-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Pelosa+Stintino" },
+            { lat: 40.1558, lng: 9.6841, nome: "3. Cala Mariolu", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Mariolu+Baunei" },
+            { lat: 38.8911, lng: 8.8139, nome: "4. Tuerredda (Teulada)", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", anchor: "#sp-4", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Tuerredda" },
+            { lat: 40.2248, lng: 9.6288, nome: "5. Cala Luna", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-5", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Luna+Dorgali" },
+            { lat: 41.0625, lng: 9.5532, nome: "6. Spiaggia del Principe", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-6", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+del+Principe+Arzachena" },
+            { lat: 39.9531, lng: 8.4005, nome: "7. Is Arutas (Sinis)", cat: "spiaggia", info: "Spiaggia (Quarzo)", anchor: "#sp-7", gmaps: "https://www.google.com/maps/search/?api=1&query=Is+Arutas+Cabras" },
+            { lat: 38.8872, lng: 8.8741, nome: "8. Su Giudeu (Chia)", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-8", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Su+Giudeu+Chia" },
+            { lat: 40.8351, lng: 9.6812, nome: "9. Cala Brandinchi", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", anchor: "#sp-9", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Brandinchi+San+Teodoro" },
+            { lat: 39.1189, lng: 9.5212, nome: "10. Porto Giunco (Villasimius)", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-10", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+Giunco+Villasimius" },
+            { lat: 39.3736, lng: 8.3789, nome: "11. Cala Domestica", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-11", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Domestica+Buggerru" },
+            { lat: 41.2425, lng: 9.1883, nome: "12. Rena Bianca (Santa Teresa)", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-12", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Rena+Bianca+Santa+Teresa" },
+            { lat: 41.2421, lng: 9.1432, nome: "13. Cala Spinosa (Capo Testa)", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-13", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Spinosa+Capo+Testa" },
+            { lat: 41.0792, lng: 9.5539, nome: "14. Spiaggia di Capriccioli", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-14", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Capriccioli" },
+            { lat: 40.4821, lng: 9.7915, nome: "15. Berchida", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-15", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Berchida" },
+            { lat: 40.8212, lng: 9.6788, nome: "16. Lu Impostu", cat: "spiaggia", info: "Spiaggia (Numero Chiuso)", anchor: "#sp-16", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Lu+Impostu" },
+            { lat: 39.3364, lng: 8.4131, nome: "17. Masua", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-17", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Masua" },
+            { lat: 41.1802, lng: 9.0205, nome: "18. Rena Majore (Aglientu)", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-18", gmaps: "https://www.google.com/maps/search/?api=1&query=Rena+Majore+Aglientu" },
+            { lat: 40.6801, lng: 8.2045, nome: "19. Porto Ferro", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-19", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+Ferro+Sassari" },
+            { lat: 39.2551, lng: 9.5731, nome: "20. Costa Rei", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-20", gmaps: "https://www.google.com/maps/search/?api=1&query=Costa+Rei+Sardegna" },
+            { lat: 40.5843, lng: 8.3152, nome: "21. Maria Pia (Alghero)", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-21", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Maria+Pia+Alghero" },
+            { lat: 40.7388, lng: 8.1481, nome: "22. Argentiera (Sassari)", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-22", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+Argentiera+Sassari" },
+            { lat: 40.7812, lng: 9.6741, nome: "23. La Cinta (San Teodoro)", cat: "spiaggia", info: "Spiaggia", anchor: "#sp-23", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Cinta+San+Teodoro" },
+
+            // 🏛️ BORGHI & STORIA
+            { lat: 41.0894, lng: 9.4821, nome: "San Pantaleo", cat: "storia", info: "Borgo Artistico Gallurese", anchor: "#bs-1", gmaps: "https://www.google.com/maps/search/?api=1&query=San+Pantaleo+Olbia" },
+            { lat: 40.4859, lng: 8.7699, nome: "Nuraghe Santu Antine", cat: "storia", info: "Il Re dei Nuraghi (Torralba)", anchor: "#bs-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Nuraghe+Santu+Antine" },
+            { lat: 40.9152, lng: 8.7131, nome: "Castelsardo & Castello Doria", cat: "storia", info: "Borgo Medievale", anchor: "#bs-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Castelsardo+Castello+Doria" },
+            { lat: 40.5578, lng: 8.3134, nome: "Alghero Centro Storico", cat: "storia", info: "Città Catalana e Bastioni", anchor: "#bs-4", gmaps: "https://www.google.com/maps/search/?api=1&query=Alghero+Centro+Storico" },
+            { lat: 40.2981, lng: 8.4982, nome: "Bosa & Castello Malaspina", cat: "storia", info: "Borgo Multicolore", anchor: "#bs-5", gmaps: "https://www.google.com/maps/search/?api=1&query=Bosa+Castello+Malaspina" },
+            { lat: 40.0601, lng: 8.7303, nome: "Pozzo Sacro di Santa Cristina", cat: "storia", info: "Santuario Nuragico (Paulilatino)", anchor: "#bs-6", gmaps: "https://www.google.com/maps/search/?api=1&query=Pozzo+Sacro+Santa+Cristina" },
+            { lat: 39.8741, lng: 8.4412, nome: "Tharros & San Salvatore", cat: "storia", info: "Città Fenicio-Punica e Ipogeo", anchor: "#bs-7", gmaps: "https://www.google.com/maps/search/?api=1&query=Tharros+Area+Archeologica" },
+            { lat: 39.3905, lng: 8.5283, nome: "Tempio di Antas", cat: "storia", info: "Tempio Romano-Punico (Fluminimaggiore)", anchor: "#bs-8", gmaps: "https://www.google.com/maps/search/?api=1&query=Tempio+di+Antas" },
+            { lat: 39.7058, lng: 8.9972, nome: "Su Nuraxi di Barumini", cat: "storia", info: "Complesso Nuragico UNESCO", anchor: "#bs-9", gmaps: "https://www.google.com/maps/search/?api=1&query=Su+Nuraxi+Barumini" },
+            { lat: 40.2155, lng: 9.2829, nome: "Mamoiada (Museo Maschere)", cat: "storia", info: "Mamuthones & Vino Cannonau", anchor: "#bs-10", gmaps: "https://www.google.com/maps/search/?api=1&query=Mamoiada+Museo+delle+Maschere" },
+            { lat: 40.2052, lng: 9.3521, nome: "Orgosolo (Murales)", cat: "storia", info: "Paese dei Murales in Barbagia", anchor: "#bs-11", gmaps: "https://www.google.com/maps/search/?api=1&query=Orgosolo+Murales" },
+            { lat: 40.6312, lng: 9.7198, nome: "Posada & Castello della Fava", cat: "storia", info: "Borgo Arroccato Medievale", anchor: "#bs-12", gmaps: "https://www.google.com/maps/search/?api=1&query=Posada+Castello+della+Fava" },
+
+            // 🛥️ GOMMONE & 🛶 CANOA
+            { lat: 40.2831, lng: 9.6375, nome: "Porto di Cala Gonone", cat: "spiaggia", info: "🛥️ Partenza Gommone Golfo Orosei", anchor: "#go-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+di+Cala+Gonone" },
+            { lat: 39.3975, lng: 8.4002, nome: "Porto di Buggerru", cat: "spiaggia", info: "🛥️ Partenza Gommone Iglesiente", anchor: "#go-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+di+Buggerru" },
+            { lat: 40.5902, lng: 8.1685, nome: "Tramariglio / Porto Conte", cat: "spiaggia", info: "🛥️ Partenza Gommone Capo Caccia", anchor: "#go-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Tramariglio+Porto+Conte" },
+            { lat: 40.2588, lng: 9.6265, nome: "Cala Fuili", cat: "trekking", info: "🛶 Partenza Canoa per Cala Luna", anchor: "#ca-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Cala+Fuili" },
+            { lat: 39.3364, lng: 8.4131, nome: "Spiaggia di Masua", cat: "trekking", info: "🛶 Partenza Canoa Pan di Zucchero", anchor: "#ca-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Masua" },
+            { lat: 40.5630, lng: 8.1610, nome: "Cala Dragunara", cat: "trekking", info: "🛶 Partenza Canoa Capo Caccia", anchor: "#ca-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Dragunara+Capo+Caccia" },
+
+            // 🥾 TREKKING & ASINARA
+            { lat: 40.1865, lng: 9.5032, nome: "Gola di Gorropu", cat: "trekking", info: "Canyon Più Profondo d'Europa", anchor: "#tr-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Gola+di+Gorropu" },
+            { lat: 40.2405, lng: 9.4901, nome: "Villaggio Nuragico di Tiscali", cat: "trekking", info: "Dolina Carsica Sotterranea", anchor: "#tr-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Tiscali+Dorgali" },
+            { lat: 39.7225, lng: 8.9890, nome: "Parco della Giara di Gesturi", cat: "trekking", info: "Altopiano dei Cavallini Selvatici", anchor: "#tr-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Parco+della+Giara+di+Gesturi" },
+            { lat: 39.8701, lng: 9.2285, nome: "Cascata di Sa Stiddiosa", cat: "trekking", info: "Oasi d'Acqua Smeraldina (Seulo)", anchor: "#tr-4", gmaps: "https://www.google.com/maps/search/?api=1&query=Sa+Stiddiosa+Seulo" },
+            { lat: 40.0820, lng: 9.6700, nome: "Sentiero Terrestre Cala Goloritzé", cat: "trekking", info: "Trekking Altopiano del Golgo", anchor: "#tr-5", gmaps: "https://www.google.com/maps/search/?api=1&query=Su+Porteddu+Baunei" },
+            { lat: 40.5630, lng: 8.1610, nome: "Trekking Capo Caccia & Porto Conte", cat: "trekking", info: "Sentiero Scogliere Bianco", anchor: "#tr-6", gmaps: "https://www.google.com/maps/search/?api=1&query=Porto+Conte+Alghero" },
+            { lat: 41.0531, lng: 8.3182, nome: "Parco dell'Asinara (Cala Reale)", cat: "asinara", info: "Isola-Parco in E-Bike", anchor: "#as-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Reale+Asinara" },
+            { lat: 40.9900, lng: 8.2300, nome: "Fornelli & Carcere 41-bis (Asinara)", cat: "asinara", info: "Molo Sbarco Sud & Carcere", anchor: "#as-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Fornelli+Asinara" },
+
+            // 🧗 ARRAMPICATA MULTI E MONO
+            { lat: 40.5606, lng: 8.1631, nome: "Capo Caccia (Placche Nord)", cat: "climbing", info: "Trilogia Qatsi, Naqoyqatsi, Sindrione", anchor: "#cm-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Capo+Caccia+Alghero" },
+            { lat: 39.3321, lng: 8.4101, nome: "Pan di Zucchero (Cinque Mori)", cat: "climbing", info: "Via Lunga su Faraglione (133m)", anchor: "#cm-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Pan+di+Zucchero+Masua" },
+            { lat: 40.1083, lng: 9.6894, nome: "Aguglia di Goloritzé (Sinfonia Mulini)", cat: "climbing", info: "Via Lunga Simbolo della Sardegna", anchor: "#cm-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Aguglia+Goloritze" },
+            { lat: 40.2821, lng: 9.6331, nome: "La Poltrona (Cala Gonone)", cat: "climbing", info: "Via Lunghe (5b) & Falesia Placca", anchor: "#cm-4", gmaps: "https://www.google.com/maps/search/?api=1&query=La+Poltrona+Cala+Gonone" },
+            { lat: 40.2612, lng: 9.5821, nome: "Valle di Surtana (L'Alba dei Nuraghi)", cat: "climbing", info: "Vie Lunghe Facili in Gola", anchor: "#cm-5", gmaps: "https://www.google.com/maps/search/?api=1&query=Valle+di+Surtana+Dorgali" },
+            { lat: 40.2588, lng: 9.6265, nome: "Cala Fuili (Via del Castello / L'Eclisse)", cat: "climbing", info: "Vie Lunghe & Falesie sul Mare", anchor: "#cm-6", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Fuili+Arrampicata" },
+            { lat: 40.2925, lng: 9.6250, nome: "Placca del Budinetto (Monte Irveri)", cat: "climbing", info: "Via Lunga Placca Scuola", anchor: "#cm-8", gmaps: "https://www.google.com/maps/search/?api=1&query=Budinetto+Cala+Gonone" },
+            { lat: 41.2421, lng: 9.1432, nome: "La Turri / Parete della Luna", cat: "climbing", info: "Falesia TRAD su Granito (18 vie)", anchor: "#cmo-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Valle+della+Luna+Capo+Testa" },
+            { lat: 39.3280, lng: 8.6520, nome: "Domusnovas & Masua Falesie", cat: "climbing", info: "Parco Arrampicata (+1000 tiri)", anchor: "#cmo-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Domusnovas+Arrampicata" },
+            { lat: 39.8115, lng: 9.4981, nome: "Canyon di Ulassai & Jerzu", cat: "climbing", info: "👑 Mecca dell'Arrampicata Estiva", anchor: "#cmo-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Ulassai+Canyon" },
+            { lat: 40.2450, lng: 9.5980, nome: "Buchi Arta / Margheddie (Gonone)", cat: "climbing", info: "Falesia tra i Lecci & Tornanti", anchor: "#cmo-4", gmaps: "https://www.google.com/maps/search/?api=1&query=Buchi+Arta+Cala+Gonone" },
+            { lat: 40.2920, lng: 9.5850, nome: "S'Atta Ruja (Dorgali)", cat: "climbing", info: "Falesia Muretti Verticali", anchor: "#cmo-4", gmaps: "https://www.google.com/maps/search/?api=1&query=S+Atta+Ruja+Dorgali" },
+
+            // 🌊 DEEP WATER SOLO (DWS)
+            { lat: 40.5630, lng: 8.1610, nome: "Cala Dragunara (Alghero / Capo Caccia)", cat: "dws", info: "Water Solo su Scogliere Calcaree", anchor: "#dws-1", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Dragunara+Capo+Caccia" },
+            { lat: 38.9951, lng: 8.3842, nome: "Nido dei Passeri (Sant'Antioco)", cat: "dws", info: "👑 Capitale del Deep Water Solo", anchor: "#dws-2", gmaps: "https://www.google.com/maps/search/?api=1&query=Nido+dei+Passeri+Sant+Antioco" },
+            { lat: 40.2248, lng: 9.6288, nome: "Cala Luna & Bue Marino (DWS)", cat: "dws", info: "Tetti e Arcate sul Mare", anchor: "#dws-3", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Luna+DWS" },
+            { lat: 40.1280, lng: 9.6820, nome: "Cala Biriola & Grotta del Fico", cat: "dws", info: "Falesie Verticali sul Mare", anchor: "#dws-4", gmaps: "https://www.google.com/maps/search/?api=1&query=Cala+Biriola+Baunei" },
+            { lat: 41.2415, lng: 9.1380, nome: "Valle della Luna & Capo Testa", cat: "dws", info: "Granito, Bouldering & Water Solo", anchor: "#dws-5", gmaps: "https://www.google.com/maps/search/?api=1&query=Valle+della+Luna+Capo+Testa" }
+        ];
+
+        // Ciclo creazione marker con icone e bottoni link al sito
+        punti.forEach(p => {
+            const customIcon = getCustomIcon(p.cat);
+            const marker = L.marker([p.lat, p.lng], { icon: customIcon }).addTo(map);
+            marker.bindPopup(`
+                <div class="popup-title">${p.nome}</div>
+                <div class="popup-category">${p.info}</div>
+                <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+                    <a href="${p.anchor}" style="background:#ee9b00; color:white; padding:6px; border-radius:4px; text-decoration:none; font-size:0.8rem; font-weight:bold; text-align:center; transition:0.2s;">📖 Leggi nella Guida</a>
+                    <a href="${p.gmaps}" target="_blank" style="background:#005f73; color:white; padding:6px; border-radius:4px; text-decoration:none; font-size:0.8rem; font-weight:bold; text-align:center; transition:0.2s;">🗺️ Apri su Google Maps</a>
+                </div>
+            `);
+        });
+    </script>
+
+    <footer>
+        <p>© 2026 Sardegna Expedition & Climbing Hub | Guida Integrale Pratica (Giro Antiorario da Olbia)</p>
+    </footer>
+
+</body>
+</html>
