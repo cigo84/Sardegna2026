@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sardegna Expedition — Arrampicata & DWS</title>
+    <style>
+        :root { --primary: #005f73; --secondary: #0a9396; --accent: #ee9b00; --dark: #1d3557; --light: #f8f9fa; --bg-card: #ffffff; --text: #2b2d42; --border-color: #cbd5e1; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--light); color: var(--text); line-height: 1.7; }
+        header { background: linear-gradient(135deg, var(--dark), var(--primary)); color: white; padding: 2.5rem 1rem; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 0.6rem; }
+        nav { position: sticky; top: 0; background-color: var(--primary); z-index: 1000; display: flex; justify-content: center; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        nav a { color: white; padding: 0.85rem 1.1rem; text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+        nav a:hover, nav a.active { background-color: var(--secondary); }
+        @media (max-width: 768px) { nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; } nav a { white-space: nowrap; flex-shrink: 0; } }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .section { background: var(--bg-card); border-radius: 12px; padding: 1.8rem; margin-bottom: 2.5rem; border: 1px solid var(--border-color); }
+        h2 { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 0.6rem; margin-bottom: 1.5rem; font-size: 1.5rem; }
+        h3 { color: var(--dark); margin: 1.6rem 0 1rem 0; font-size: 1.25rem; border-left: 5px solid var(--secondary); padding-left: 0.7rem; }
+        h4 { color: var(--primary); margin: 1.2rem 0 0.5rem 0; font-size: 1.1rem; }
+        p { margin-bottom: 1rem; }
+        ul { margin-left: 1.3rem; margin-bottom: 1.2rem; }
+        .card-box { background: #f8fafc; border: 1px solid var(--border-color); border-left: 5px solid var(--primary); border-radius: 8px; padding: 1.3rem; margin-bottom: 1.5rem; scroll-margin-top: 90px; }
+        .card-multi { border-left-color: var(--accent); background: #fffdf5; }
+        .card-mono { border-left-color: #2a9d8f; background: #f0fdf4; }
+        .card-trad { border-left-color: #ef4444; background: #fef2f2; }
+        .card-dws { border-left-color: #7209b7; background: #fcf4ff; }
+        .route-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.8rem 0; padding: 0.8rem 0; border-top: 1px dashed var(--border-color); border-bottom: 1px dashed var(--border-color); font-size: 0.88rem; }
+        .route-meta span { background: white; padding: 0.3rem 0.6rem; border-radius: 6px; border: 1px solid var(--border-color); }
+        a.btn-relazione { display: inline-block; background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem; margin-top: 0.8rem; margin-right: 0.5rem; }
+        a.btn-relazione:hover { background: var(--secondary); }
+        .info-box { background-color: #f0f9ff; border-left: 5px solid #0284c7; color: #075985; padding: 1rem; border-radius: 6px; margin: 1.2rem 0; }
+        .badge-red { background: #ef4444; color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .badge-green { background: #2a9d8f; color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .badge-purple { background: #7209b7; color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        footer { text-align: center; padding: 2.5rem 1rem; background: var(--dark); color: white; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🧗 ARRAMPICATA VIE LUNGHE, MONOTIRI & DWS</h1>
+        <p>Le Multipitch Facili (< 6a), Arrampicata TRAD su Granito e Deep Water Solo sul Mare</p>
+    </header>
+
+    <nav>
+        <a href="index.html">🗺️ Home & Mappa</a>
+        <a href="mare.html">🏖️ Mare & Barche</a>
+        <a href="esplorazione.html">🥾 Trekking & Entroterra</a>
+        <a href="climbing.html" class="active">🧗 Arrampicata & DWS</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- VIE LUNGHE -->
+        <section id="multi" class="section">
+            <h2>🧗‍♂️ Vie Lunghe di Più Tiri (Multipitch < 5c / 6a)</h2>
+            <div class="info-box">
+                💡 <strong>Panoramica Vie Lunghe in Sardegna:</strong> <a href="https://climbingsardinia.com/cosa-fare/arrampicata-vie-lunghe-sardegna/" target="_blank" class="btn-relazione">🔗 ClimbingSardinia — Guida Multipitch</a>
+            </div>
+
+            <div class="card-box card-multi" id="cm-1">
+                <h3>📍 Capo Caccia (Alghero) — Placche Nord (3 Vie Max 5b)</h3>
+                <p>Placche calcaree d'aderenza a picco sul mare. Soste comode e scalata plaisir.</p>
+                <a href="https://www.camptocamp.org/routes?act=rock_climbing&crtyp=multi&limit=30&a=14477&sort=rock_free_rating" target="_blank" class="btn-relazione">🔗 Elenco Vie Capo Caccia per Difficoltà</a>
+                <h4 style="margin-top:1rem;">Le 3 Vie Classiche Consigliate:</h4>
+                <ul>
+                    <li><strong>1. Trilogia Qatsi:</strong> Placca plaisir su calcare compatto vista mare. <a href="https://www.gulliver.it/itinerari/capo-caccia-placche-nord-trilogia-qatsi/" target="_blank">📖 Relazione Gulliver</a></li>
+                    <li><strong>2. Naqoyqatsi:</strong> Salita logica a gocce aperte sul golfo. <a href="https://www.camptocamp.org/routes/1052194/fr/capo-caccia-naqoyqatsi" target="_blank">📖 Relazione Camptocamp</a></li>
+                    <li><strong>3. Sindrione:</strong> Via classica su roccia mai faticosa. <a href="https://www.gulliver.it/itinerari/capo-caccia-placche-nord-sindrione/" target="_blank">📖 Relazione Gulliver</a></li>
+                </ul>
+            </div>
+
+            <div class="card-box card-multi" id="cm-2">
+                <h3>📍 Via dei Cinque Mori — Pan di Zucchero (Masua)</h3>
+                <div class="route-meta"><span>Grado Max: 5c (5a obbl.)</span><span>Sviluppo: 133m (4 tiri)</span><span>Accesso: Gommone da Masua</span></div>
+                <p>Faraglione staccato alto 133m. Si raggiunge via mare in gommone; la via sale lungo la parete Ovest su calcare a gocce.</p>
+                <a href="https://www.gulliver.it/itinerari/pan-di-zucchero-via-dei-cinque-mori/" target="_blank" class="btn-relazione">📖 Scheda Pan di Zucchero</a>
+            </div>
+
+            <div class="card-box card-multi" id="cm-3">
+                <h3>📍 Sinfonia dei Mulini a Vento — Aguglia di Goloritzé</h3>
+                <div class="route-meta"><span>Grado Max: 6b (5c obbl.)</span><span>Sviluppo: 140m (5 tiri)</span></div>
+                <p>La via d'accesso classica sul monolito simbolo della Sardegna. Calate nel vuoto dalla vetta sul mare turchese.</p>
+                <a href="https://www.planetmountain.com/it/arrampicata/sardegna/baunei/aguglia-di-goloritze.html" target="_blank" class="btn-relazione">📖 Scheda Aguglia Goloritzé</a>
+            </div>
+
+            <!-- LE 5 VIE DI CALA GONONE -->
+            <h3>📍 Le 5 Vie Lunga Classiche di Cala Gonone & Valle di Surtana:</h3>
+
+            <div class="card-box card-multi" id="cm-4">
+                <h4>1. Via delle Poltrone — La Poltrona (Cala Gonone)</h4>
+                <div class="route-meta"><span>Grado Max: 5b (5a obbl.)</span><span>Sviluppo: ~120m (4 tiri)</span><span>Ombra: Dalle 13:30 in poi</span></div>
+                <p><strong>Roccia & Stile:</strong> Placca grigia spaziale, ricca di gocce, buchi e vaschette. Arrampicata d'equilibrio mai faticosa.</p>
+                <p><strong>Discesa:</strong> Calate in doppia sulla via o a piedi per il sentiero.</p>
+                <a href="https://www.gulliver.it/itinerari/poltrone-via-delle/" target="_blank" class="btn-relazione">📖 Scheda Via delle Poltrone</a>
+            </div>
+
+            <div class="card-box card-multi" id="cm-5">
+                <h4>2. L’Alba dei Nuraghi — Valle di Surtana (Dorgali)</h4>
+                <div class="route-meta"><span>Grado Max: 5a (4c cont.)</span><span>Sviluppo: ~130m (4 tiri)</span><span>Ombra: Alternata nella gola ventilata</span></div>
+                <p><strong>Roccia & Stile:</strong> La via lunga facile più bella dell'entroterra. Arrampicata intuitiva su calcare ruvidissimo e fessure logiche.</p>
+                <p><strong>Discesa:</strong> A piedi lungo il sentiero sommitale o doppie.</p>
+                <a href="https://www.gulliver.it/itinerari/alba-dei-nuraghi-lalba-dei-nuraghi/" target="_blank" class="btn-relazione">📖 Scheda L'Alba dei Nuraghi</a>
+            </div>
+
+            <div class="card-box card-multi" id="cm-6">
+                <h4>3. Via del Castello — Cala Fuili</h4>
+                <div class="route-meta"><span>Grado Max: 5b</span><span>Sviluppo: ~75m (3 tiri)</span><span>Ombra: Mattina o tardo pomeriggio</span></div>
+                <p><strong>Roccia & Stile:</strong> Sulla parete della gola di Fuili vicinissima al mare. Calcare compatto a gocce e muretti verticali.</p>
+
+                <p><strong>Discesa:</strong> Breve camminata o doppie.</p>
+                <a href="https://www.gulliver.it/itinerari/castello-via-del/" target="_blank" class="btn-relazione">📖 Scheda Via del Castello</a>
+            </div>
+
+            <div class="card-box card-multi" id="cm-7">
+                <h4>4. Via del Sass de Surtana (Spigolo Sud) — Valle di Surtana</h4>
+                <div class="route-meta"><span>Grado Max: 5b/5c</span><span>Sviluppo: ~100m (3-4 tiri)</span></div>
+                <p><strong>Roccia & Stile:</strong> Spigolo elegante su una torre di calcare. Arrampicata aerea ed emozionante con appigli generosi.</p>
+                <p><strong>Discesa:</strong> In corda doppia.</p>
+                <a href="https://www.gulliver.it/itinerari/sass-de-surtana-spigolo-sud/" target="_blank" class="btn-relazione">📖 Scheda Spigolo Sud Surtana</a>
+            </div>
+
+            <div class="card-box card-multi" id="cm-8">
+                <h4>5. Placca del Budinetto — Monte Irveri (Cala Gonone)</h4>
+                <div class="route-meta"><span>Grado Max: 5a / 5b</span><span>Sviluppo: ~110m (3-4 tiri)</span><span>Ombra: Mattina intera</span></div>
+                <p><strong>Roccia & Stile:</strong> Placca appoggiata a gocce sopra la panoramica per Gonone, ideale per prendere confidenza con le soste.</p>
+                <p><strong>Discesa:</strong> A piedi o in doppia.</p>
+                <a href="https://www.gulliver.it/itinerari/budinetto-placca-del/" target="_blank" class="btn-relazione">📖 Scheda Budinetto</a>
+            </div>
+        </section>
+
+        <!-- MONOTIRI E TRAD -->
+        <section id="mono" class="section">
+            <h2>🧗‍♀️ Falesie Monotiri & Arrampicata TRAD</h2>
+            <div class="card-box card-trad" id="cmo-1">
+                <h3>📍 La Turri / Parete della Luna (Capo Testa) <span class="badge-red">🔨 Arrampicata TRAD</span></h3>
+                <p>Falesia storica dedicata all'arrampicata <strong>TRAD (tradizionale)</strong> da proteggere a nut e friend. Conta 18 vie su granito spettacolare a fessure (es. <em>Parete Nord-Ovest</em> 35m, grado 5a/6a).</p>
+                <a href="https://www.thecrag.com/it/arrampicata/italy/sardinia/capo-testa/area/3096866232" target="_blank" class="btn-relazione">🔗 Scheda La Turri / Capo Testa su theCrag</a>
+            </div>
+
+            <div class="card-box card-mono card-cool" id="cmo-3">
+                <h3>📍 Ulassai & Jerzu (Ogliastra Interna) <span class="badge-green">👑 Mecca Estiva</span></h3>
+                <p>A 800m di altitudine: <strong>Canyon di Ulassai</strong> e <strong>Castello di Quirra</strong>. Si scala sempre all'ombra e al fresco ad agosto (5c-8b).</p>
+            </div>
+
+            <div class="card-box card-mono" id="cmo-2">
+                <h3>📍 Sud-Ovest & Costa Est (Falesie Facili < 6a)</h3>
+                <ul>
+                    <li><strong>Castello dell'Iride (Masua):</strong> Muro di calcare sul mare di fronte al Pan di Zucchero.</li>
+                    <li><strong>Domusnovas:</strong> Oltre 1.000 tiri su calcare perfetto.</li>
+                    <li><strong>La Poltrona / Budinetto (Cala Gonone):</strong> Placche d'aderenza grigie in ombra al pomeriggio.</li>
+                    <li><strong>Buchi Arta & S'Atta Ruja (Dorgali):</strong> Pareti a grandi buchi immerse nel bosco.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- DEEP WATER SOLO -->
+        <section id="dws" class="section">
+            <h2>🌊 Deep Water Solo (DWS / Water Solo)</h2>
+            <p>Arrampicata slegati direttamente sopra il mare profondo. Portare magnesite liquida in tubetto e sacca stagna.</p>
+
+            <div class="card-box card-dws" id="dws-2">
+                <h3>1. Nido dei Passeri — Sant'Antioco <span class="badge-purple">👑 Capitale DWS</span></h3>
+                <p>Grandi vasche e buchi su basalto con caduta in 10-15 metri d'acqua limpida. Comode cengie basse per la risalita. Accesso in 3 min a piedi.</p>
+            </div>
+            <div class="card-box card-dws" id="dws-1">
+                <h3>2. Capo Caccia & Cala Dragunara (Alghero)</h3>
+                <p>Traversi lunghissimi a pelo d'acqua e pareti verticali fino a 15-20 metri d'altezza su mare profondo.</p>
+            </div>
+            <div class="card-box card-dws" id="dws-3">
+                <h3>3. Cala Luna & Grotta Bue Marino (Golfo di Orosei)</h3>
+                <p>Tetti e arcate di calcare strapiombanti direttamente sopra il mare calmo del Golfo.</p>
+            </div>
+            <div class="card-box card-dws" id="dws-4">
+                <h3>4. Capo Testa & Valle della Luna (Gallura)</h3>
+                <p>Blocchi di granito scultoreo ad aderenza che si tuffano nel mare turchese.</p>
+            </div>
+        </section>
+
+    </div>
+    <footer><p>© 2026 Sardegna Expedition | Guida Integrale Pratica</p></footer>
+</body>
+</html>

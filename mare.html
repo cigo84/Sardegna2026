@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sardegna Expedition — Mare, Barche & Sunset</title>
+    <style>
+        :root { --primary: #005f73; --secondary: #0a9396; --accent: #ee9b00; --dark: #1d3557; --light: #f8f9fa; --bg-card: #ffffff; --text: #2b2d42; --border-color: #cbd5e1; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--light); color: var(--text); line-height: 1.7; }
+        header { background: linear-gradient(135deg, var(--dark), var(--primary)); color: white; padding: 2.5rem 1rem; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 0.6rem; }
+        nav { position: sticky; top: 0; background-color: var(--primary); z-index: 1000; display: flex; justify-content: center; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        nav a { color: white; padding: 0.85rem 1.1rem; text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+        nav a:hover, nav a.active { background-color: var(--secondary); }
+        @media (max-width: 768px) { nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; } nav a { white-space: nowrap; flex-shrink: 0; } }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .section { background: var(--bg-card); border-radius: 12px; padding: 1.8rem; margin-bottom: 2.5rem; border: 1px solid var(--border-color); }
+        h2 { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 0.6rem; margin-bottom: 1.5rem; font-size: 1.5rem; }
+        h3 { color: var(--dark); margin: 1.6rem 0 1rem 0; font-size: 1.25rem; border-left: 5px solid var(--secondary); padding-left: 0.7rem; }
+        h4 { color: var(--primary); margin: 1.2rem 0 0.5rem 0; font-size: 1.1rem; }
+        p { margin-bottom: 1rem; }
+        ul { margin-left: 1.3rem; margin-bottom: 1.2rem; }
+        .card-box { background: #f8fafc; border: 1px solid var(--border-color); border-left: 5px solid var(--primary); border-radius: 8px; padding: 1.3rem; margin-bottom: 1.5rem; scroll-margin-top: 90px; }
+        .card-beach { border-left-color: #0284c7; background: #f0f9ff; }
+        .card-boat { border-left-color: #0284c7; background: #f0fdf4; }
+        .card-sunset { border-left-color: #ee9b00; background: #fffdf5; }
+        a.btn-relazione { display: inline-block; background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem; margin-top: 0.8rem; margin-right: 0.5rem; }
+        a.btn-relazione:hover { background: var(--secondary); }
+        .info-box { background-color: #f0f9ff; border-left: 5px solid #0284c7; color: #075985; padding: 1rem; border-radius: 6px; margin: 1.2rem 0; }
+        .alert-box { background-color: #fef2f2; border-left: 5px solid #ef4444; color: #991b1b; padding: 1rem; border-radius: 6px; margin: 1.2rem 0; }
+        footer { text-align: center; padding: 2.5rem 1rem; background: var(--dark); color: white; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏖️ VITA DA MARE, BARCHE & SUNSET</h1>
+        <p>Le 23 Spiagge più belle, Noleggio Gommone 40 CV vs Canoa e Aperitivi al Tramonto</p>
+    </header>
+
+    <nav>
+        <a href="index.html">🗺️ Home & Mappa</a>
+        <a href="mare.html" class="active">🏖️ Mare & Barche</a>
+        <a href="esplorazione.html">🥾 Trekking & Entroterra</a>
+        <a href="climbing.html">🧗 Arrampicata & DWS</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- SPIAGGE SECTION -->
+        <section id="spiagge" class="section">
+            <h2>🏖️ Le 23 Migliori Spiagge della Sardegna (In Ordine di Bellezza)</h2>
+            <div class="info-box">
+                <strong>🌅 ACCESSI LIBERI SULLE SPIAGGE A NUMERO CHIUSO:</strong><br>
+                • <strong>Fascia Serale (Dalle 18:00 in poi):</strong> Varchi disattivati, accesso **libero, gratuito e senza biglietto** (La Pelosa, Tuerredda, Brandinchi, Lu Impostu).<br>
+                • <strong>Fascia Mattutina (Prima delle 08:00):</strong> Entrando prima delle 07:30 si accede liberamente.
+            </div>
+
+            <div class="card-box card-beach" id="sp-1">
+                <h4>1. Cala Goloritzé (Baunei — Costa Orientale) ⭐⭐⭐⭐⭐</h4>
+                <p>Monumento Naturale UNESCO dominato da una guglia calcarica di 140m e da un arco roccioso. Ticket 7,00 € su App <strong>Heart of Sardinia</strong> (72h prima).</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Goloritze+Baunei" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-2">
+                <h4>2. Spiaggia de La Pelosa (Stintino — Nord-Ovest) ⭐⭐⭐⭐⭐</h4>
+                <p>Laguna tropicale dal fondale bassissimo. Ticket 3,50 € (08:00-18:00). Stuoia rigida obbligatoria sotto il telo. <em>Libera dopo le 18:00 e prima delle 08:00.</em></p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Pelosa+Stintino" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+                <a href="https://spiaggialapelosa.it/" target="_blank" class="btn-relazione">🌐 Sito Prenotazione</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-3">
+                <h4>3. Cala Mariolu (Baunei — Costa Orientale) ⭐⭐⭐⭐⭐</h4>
+                <p>Sassolini di calcare bianco tondo (*is pispilis*). Contributo sbarco 1,00 € dai battelli.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Mariolu+Baunei" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-4">
+                <h4>4. Spiaggia di Tuerredda (Teulada — Sud) ⭐⭐⭐⭐⭐</h4>
+                <p>Insenatura caraibica riparata dai venti. Numero chiuso (1100 pers). <em>Accesso totalmente libero dopo le 18:00 e prima delle 08:00.</em></p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Tuerredda" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-5">
+                <h4>5. Spiaggia di Cala Luna (Baunei / Dorgali — Costa Orientale) ⭐⭐⭐⭐⭐</h4>
+                <p>Sabbia dorata tra mare e stagno, famosa per i 6 grottoni naturali. Accesso libero in battello, canoa o trekking.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Luna+Dorgali" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-6">
+                <h4>6. Spiaggia del Principe (Arzachena — Costa Smeralda) ⭐⭐⭐⭐★</h4>
+                <p>Arco perfetto di sabbia chiara. Tappa ideale appena sbarcati dal traghetto delle 16:00 ad Olbia!</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+del+Principe+Arzachena" target="_blank" class="btn-relazione">📍 Apri su Maps</a>
+            </div>
+
+            <div class="card-box card-beach" id="sp-7"><h4>7. Spiaggia di Is Arutas (Cabras — Sinis) ⭐⭐⭐⭐★</h4><p>Granelli di quarzo rosa, verde e bianco opale. Severamente vietato asportare il quarzo.</p><a href="https://www.google.com/maps/search/?api=1&query=Is+Arutas+Cabras" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-8"><h4>8. Spiaggia di Su Giudeu (Chia — Sud) ⭐⭐⭐⭐★</h4><p>Dune dorate alte 20 metri e fenicotteri rosa nello stagno.</p><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Su+Giudeu+Chia" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-9"><h4>9. Cala Brandinchi (San Teodoro — Nord-Est) ⭐⭐⭐⭐★</h4><p>"La Piccola Tahiti". Ticket 2,00 € (08-18). Libera dopo le 18:00 e prima delle 08:00.</p><a href="https://www.google.com/maps/search/?api=1&query=Cala+Brandinchi+San+Teodoro" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-10"><h4>10. Spiaggia di Porto Giunco (Villasimius — Sud-Est) ⭐⭐⭐⭐★</h4><p>Sabbia dai riflessi rosa dovuti al granito polverizzato, con Torre Aragonese.</p><a href="https://www.google.com/maps/search/?api=1&query=Porto+Giunco+Villasimius" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-11"><h4>11. Spiaggia di Cala Domestica (Buggerru — Sud-Ovest) ⭐⭐⭐⭐★</h4><p>Fiordo minerario con galleria scavata dai minatori che porta alla caletta segreta.</p><a href="https://www.google.com/maps/search/?api=1&query=Cala+Domestica+Buggerru" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-12"><h4>12. Spiaggia di Rena Bianca (Santa Teresa — Nord) ⭐⭐⭐⭐★</h4><p>Sabbia candida vista scogliere calcaree della Corsica.</p><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Rena+Bianca+Santa+Teresa" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-13"><h4>13. Cala Spinosa — Capo Testa (Nord) ⭐⭐⭐⭐★</h4><p>Graniti giganti e acqua trasparente ideale per lo snorkeling.</p><a href="https://www.google.com/maps/search/?api=1&query=Cala+Spinosa+Capo+Testa" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-14"><h4>14. Spiaggia di Capriccioli (Costa Smeralda) ⭐⭐⭐⭐☆</h4><p>Piccole calette riparate divise da rocce di granito rosa.</p><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Capriccioli" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-15"><h4>15. Spiaggia di Berchida (Siniscola — Costa Est) ⭐⭐⭐⭐☆</h4><p>Chilometri di dune incontaminate e ginepri secolari.</p><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Berchida" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-16"><h4>16. Spiaggia di Lu Impostu (San Teodoro) ⭐⭐⭐⭐☆</h4><p>Nastro continuo di sabbia bianca. Ticket 2,00 € (libera dopo le 18:00).</p><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Lu+Impostu" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-17"><h4>17. Spiaggia di Masua (Iglesias — Sud-Ovest) ⭐⭐⭐⭐☆</h4><p>Affacciata direttamente sul monumento naturale del Pan di Zucchero.</p><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Masua" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-18"><h4>18. Spiaggia di Rena Majore (Aglientu — Nord) ⭐⭐⭐⭐☆</h4><p>Amata dai surfisti per le onde e i tramonti infuocati.</p><a href="https://www.google.com/maps/search/?api=1&query=Rena+Majore+Aglientu" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-19"><h4>19. Spiaggia di Porto Ferro (Alghero — Nord-Ovest) ⭐⭐⭐⭐☆</h4><p>Sabbia rossastra e tre torri spagnole.</p><a href="https://www.google.com/maps/search/?api=1&query=Porto+Ferro+Sassari" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-20"><h4>20. Spiaggia di Costa Rei (Muravera — Sud-Est) ⭐⭐⭐⭐☆</h4><p>Sabbia dorata e mare poco profondo per camminate infinite.</p><a href="https://www.google.com/maps/search/?api=1&query=Costa+Rei+Sardegna" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-21"><h4>21. Spiaggia di Maria Pia (Alghero) ⭐⭐⭐⭐☆</h4><p>Dune bianche ombreggiate da una fresca pineta di ginepri.</p><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Maria+Pia+Alghero" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-22"><h4>22. Spiaggia dell'Argentiera (Sassari) ⭐⭐⭐⭐☆</h4><p>Affacciata sui vecchi fabbricati minerari in legno dismessi.</p><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Argentiera+Sassari" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+            <div class="card-box card-beach" id="sp-23"><h4>23. Spiaggia La Cinta (San Teodoro) ⭐⭐⭐⭐☆</h4><p>Striscia di sabbia bianca lunga 5 km tra mare e laguna.</p><a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+La+Cinta+San+Teodoro" target="_blank" class="btn-relazione">📍 Apri su Maps</a></div>
+        </section>
+
+        <!-- NOLEGGIO BARCHE E CANOE SECTION -->
+        <section id="gommone-canoa" class="section">
+            <h2>🛥️ Noleggio Gommone 40 CV vs Canoa / Kayak per 2 Persone (Speciale Agosto)</h2>
+            <div class="alert-box">
+                <strong>⚠️ AGOSTO (7 - 22 AGOSTO): PRENOTARE CON 3-5 GIORNI DI ANTICIPO!</strong> Sia i gommoni che i kayak vanno esauriti velocemente in altissima stagione.
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-bottom: 1.5rem;">
+                <div class="card-box card-boat" style="margin-bottom:0;">
+                    <h4>🛥️ Gommone 40 CV (Senza Patente)</h4>
+                    <p><strong>Costo Agosto:</strong> 220 € – 320 € / giorno intero (+30-50€ benzina).</p>
+                    <p><strong>Pro:</strong> Copre oltre 30 km di costa in un solo giorno.</p>
+                    <p><strong>Contro:</strong> Vietato avvicinarsi a meno di 200m dalla spiaggia a motore acceso.</p>
+                </div>
+                <div class="card-box card-boat" style="margin-bottom:0;">
+                    <h4>🛶 Canoa / Kayak Doppio</h4>
+                    <p><strong>Costo Agosto:</strong> 40 € – 60 € / giorno intero.</p>
+                    <p><strong>Pro:</strong> Pagai dentro grotte strette, attraversi archi di roccia e sbarchi a terra.</p>
+                    <p><strong>Contro:</strong> Raggio d'azione limitato (max 10 km A/R).</p>
+                </div>
+            </div>
+
+            <h3>🛥️ I 3 Migliori Itinerari al Mondo in GOMMONE:</h3>
+            <div class="card-box card-boat" id="go-1">
+                <h4>1. Porto di Cala Gonone ➔ Golfo di Orosei Completo (30 km A/R)</h4>
+                <p>Cala Luna, Bue Marino, Grotta del Fico, Piscine di Venere, Cala Mariolu, Arco di Goloritzé.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Porto+di+Cala+Gonone" target="_blank" class="btn-relazione">📍 Partenza Porto Cala Gonone</a>
+            </div>
+            <div class="card-box card-boat" id="go-2">
+                <h4>2. Buggerru / Masua ➔ Pan di Zucchero & Scogliere Iglesiente (15 km A/R)</h4>
+                <p>Faraglione Pan di Zucchero (133m), passaggio nel tunnel roccioso sotto la montagna, Porto Flavia e Cala Domestica.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Porto+di+Buggerru" target="_blank" class="btn-relazione">📍 Partenza Porto Buggerru</a>
+            </div>
+            <div class="card-box card-boat" id="go-3">
+                <h4>3. Tramariglio / Porto Conte ➔ Capo Caccia & Isola Foradada (18 km A/R)</h4>
+                <p>Falesie calcaree bianche di Capo Caccia, Isola della Prarola, Grotta di Nettuno e arco Foradada.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Tramariglio+Porto+Conte" target="_blank" class="btn-relazione">📍 Partenza Tramariglio</a>
+            </div>
+
+            <h3>🚣‍♂️ I 3 Migliori Itinerari al Mondo in CANOA / KAYAK:</h3>
+            <div class="card-box card-boat" id="ca-1">
+                <h4>1. Cala Fuili ➔ Grotta Bue Marino ➔ Cala Luna (Golfo di Orosei)</h4>
+                <p>Costeggia le falesie di 300m, entra nella Grotta del Bue Marino e sbarca nei grottoni di Cala Luna.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Cala+Fuili" target="_blank" class="btn-relazione">📍 Partenza Cala Fuili</a>
+            </div>
+            <div class="card-box card-boat" id="ca-2">
+                <h4>2. Masua ➔ Arco del Pan di Zucchero ➔ Porto Flavia (Sud-Ovest)</h4>
+                <p>Pagaia e attraversa l'arco naturale dentro il Pan di Zucchero, naviga sotto i ruderi minerari di Porto Flavia.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+di+Masua" target="_blank" class="btn-relazione">📍 Partenza Spiaggia Masua</a>
+            </div>
+            <div class="card-box card-boat" id="ca-3">
+                <h4>3. Cala Dragunara ➔ Capo Caccia (Alghero)</h4>
+                <p>Pagaia sotto le bianchissime falesie della riserva di Porto Conte ed entra negli anfratti marini.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Cala+Dragunara+Capo+Caccia" target="_blank" class="btn-relazione">📍 Partenza Cala Dragunara</a>
+            </div>
+        </section>
+
+        <!-- SUNSET SECTION -->
+        <section id="sunset" class="section">
+            <h2>🌅 Sunset Spots & Aperitivi Vista Mare</h2>
+            <div class="card-box card-sunset">
+                <h4>1. Belvedere di Nebida (Iglesiente / Sud-Ovest)</h4>
+                <p>Camminata panoramica a picco sul mare affacciata sul Pan di Zucchero mentre il sole si tuffa all'orizzonte.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Belvedere+di+Nebida" target="_blank" class="btn-relazione">📍 Mappa Nebida</a>
+            </div>
+            <div class="card-box card-sunset">
+                <h4>2. Bastioni Spagnoli di Castelsardo (Nord)</h4>
+                <p>Sorseggia uno spritz sulle mura del Castello del XII secolo guardando il tramonto sulla Corsica.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Castelsardo+Bastioni" target="_blank" class="btn-relazione">📍 Mappa Castelsardo</a>
+            </div>
+            <div class="card-box card-sunset">
+                <h4>3. Capo Caccia & Faro di Alghero (Nord-Ovest)</h4>
+                <p>Uno dei tramonti più rossi d'Italia a picco sulle scogliere calcaree dell'Isola Foradada.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Faro+Capo+Caccia" target="_blank" class="btn-relazione">📍 Mappa Capo Caccia</a>
+            </div>
+        </section>
+
+    </div>
+    <footer><p>© 2026 Sardegna Expedition | Guida Integrale Pratica</p></footer>
+</body>
+</html>

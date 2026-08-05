@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sardegna Expedition — Trekking, Entroterra & Cibo</title>
+    <style>
+        :root { --primary: #005f73; --secondary: #0a9396; --accent: #ee9b00; --dark: #1d3557; --light: #f8f9fa; --bg-card: #ffffff; --text: #2b2d42; --border-color: #cbd5e1; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--light); color: var(--text); line-height: 1.7; }
+        header { background: linear-gradient(135deg, var(--dark), var(--primary)); color: white; padding: 2.5rem 1rem; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 0.6rem; }
+        nav { position: sticky; top: 0; background-color: var(--primary); z-index: 1000; display: flex; justify-content: center; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        nav a { color: white; padding: 0.85rem 1.1rem; text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+        nav a:hover, nav a.active { background-color: var(--secondary); }
+        @media (max-width: 768px) { nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; } nav a { white-space: nowrap; flex-shrink: 0; } }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .section { background: var(--bg-card); border-radius: 12px; padding: 1.8rem; margin-bottom: 2.5rem; border: 1px solid var(--border-color); }
+        h2 { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 0.6rem; margin-bottom: 1.5rem; font-size: 1.5rem; }
+        h3 { color: var(--dark); margin: 1.6rem 0 1rem 0; font-size: 1.25rem; border-left: 5px solid var(--secondary); padding-left: 0.7rem; }
+        h4 { color: var(--primary); margin: 1.2rem 0 0.5rem 0; font-size: 1.1rem; }
+        p { margin-bottom: 1rem; }
+        ul { margin-left: 1.3rem; margin-bottom: 1.2rem; }
+        .card-box { background: #f8fafc; border: 1px solid var(--border-color); border-left: 5px solid var(--primary); border-radius: 8px; padding: 1.3rem; margin-bottom: 1.5rem; scroll-margin-top: 90px; }
+        .card-history { border-left-color: #dc2626; background: #fef2f2; }
+        .card-trek { border-left-color: #38b000; background: #f0fdf4; }
+        .card-food { border-left-color: #ee9b00; background: #fffdf5; }
+        a.btn-relazione { display: inline-block; background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem; margin-top: 0.8rem; margin-right: 0.5rem; }
+        a.btn-relazione:hover { background: var(--secondary); }
+        footer { text-align: center; padding: 2.5rem 1rem; background: var(--dark); color: white; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🥾 BORGHI, TREKKING & CIBO</h1>
+        <p>I Punti Storici, i Canyon, l'Isola dell'Asinara, gli Agriturismi e le Grotte al Fresco</p>
+    </header>
+
+    <nav>
+        <a href="index.html">🗺️ Home & Mappa</a>
+        <a href="mare.html">🏖️ Mare & Barche</a>
+        <a href="esplorazione.html" class="active">🥾 Trekking & Entroterra</a>
+        <a href="climbing.html">🧗 Arrampicata & DWS</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- BORGHI & ENTROTERRA -->
+        <section id="borghi" class="section">
+            <h2>🏛️ Borghi, Castelli, Archeologia & Entroterra</h2>
+            <div class="card-box card-history" id="bs-1"><h4>1. San Pantaleo (Gallura)</h4><p>Borgo artistico con casette in pietra incastonato tra giganteschi picchi granitici.</p><a href="https://www.google.com/maps/search/?api=1&query=San+Pantaleo+Olbia" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-2"><h4>2. Nuraghe Santu Antine (Torralba)</h4><p>Soprannominato "Il Re dei Nuraghi", tra le fortezze megalitiche più alte e complesse (XVI sec a.C.).</p><a href="https://www.google.com/maps/search/?api=1&query=Nuraghe+Santu+Antine" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-3"><h4>3. Castelsardo & Castello Doria (Nord)</h4><p>Borgo medievale su un promontorio a picco sul mare con fortezza del XII secolo.</p><a href="https://www.google.com/maps/search/?api=1&query=Castelsardo+Castello+Doria" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-4"><h4>4. Alghero Centro Storico</h4><p>La "Barceloneta" sarda: bastioni spagnoli sul mare, la cattedrale e vicoli catalani.</p><a href="https://www.google.com/maps/search/?api=1&query=Alghero+Centro+Storico" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-5"><h4>5. Bosa & Castello Malaspina (Ovest)</h4><p>Borgo multicolore adagiato lungo il fiume Temo, dominato dal castello del 1112.</p><a href="https://www.google.com/maps/search/?api=1&query=Bosa+Castello+Malaspina" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-6"><h4>6. Pozzo Sacro di Santa Cristina (Paulilatino)</h4><p>Capolavoro nuragico dedicato al culto dell'acqua, con gradinata geometrica millimetrica.</p><a href="https://www.google.com/maps/search/?api=1&query=Pozzo+Sacro+Santa+Cristina" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-7"><h4>7. Tharros & San Salvatore (Sinis)</h4><p>Città fenicio-punica sul mare e villaggio con santuario ipogeo usato come set film Western.</p><a href="https://www.google.com/maps/search/?api=1&query=Tharros+Area+Archeologica" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-8"><h4>8. Tempio di Antas (Fluminimaggiore)</h4><p>Suggestivo tempio punico-romano incastonato in una valle di sughere secolari.</p><a href="https://www.google.com/maps/search/?api=1&query=Tempio+di+Antas" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-9"><h4>9. Su Nuraxi di Barumini (UNESCO)</h4><p>Il complesso nuragico più imponente al mondo, patrimonio mondiale UNESCO.</p><a href="https://www.google.com/maps/search/?api=1&query=Su+Nuraxi+Barumini" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-10"><h4>10. Mamoiada & Museo delle Maschere</h4><p>Patria dei *Mamuthones e Issohadores* e del miglior vino Cannonau dell'isola.</p><a href="https://www.google.com/maps/search/?api=1&query=Mamoiada+Museo+delle+Maschere" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-11"><h4>11. Orgosolo & I Murales della Barbagia</h4><p>Paese simbolo del Supramonte celebre per i centinaia di dipinti murali sulle case.</p><a href="https://www.google.com/maps/search/?api=1&query=Orgosolo+Murales" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+            <div class="card-box card-history" id="bs-12"><h4>12. Posada & Castello della Fava</h4><p>Antico borgo arroccato su una rupe con vista panoramica sulla foce del Rio Posada.</p><a href="https://www.google.com/maps/search/?api=1&query=Posada+Castello+della+Fava" target="_blank" class="btn-relazione">📍 Mappa</a></div>
+        </section>
+
+        <!-- TREKKING SECTION -->
+        <section id="trekking" class="section">
+            <h2>🥾 I Trekking & Le Cascate Incontaminate</h2>
+            <div class="card-box card-trek" id="tr-1">
+                <h4>1. Gola di Gorropu (Supramonte)</h4>
+                <p>Il canyon più profondo d'Europa tra pareti verticali rosse e bianche alte 500 metri. Dislivello: 600m. Tempo: 4-5 ore A/R.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Gola+di+Gorropu" target="_blank" class="btn-relazione">📍 Mappa</a>
+            </div>
+            <div class="card-box card-trek" id="tr-2">
+                <h4>2. Villaggio Nuragico di Tiscali (Dorgali)</h4>
+                <p>Dolina carsica sotterranea che nasconde un villaggio nuragico segreto. Dislivello: 400m. Tempo: 3.5 ore A/R.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Tiscali+Dorgali" target="_blank" class="btn-relazione">📍 Mappa</a>
+            </div>
+            <div class="card-box card-trek" id="tr-3">
+                <h4>3. Parco della Giara di Gesturi</h4>
+                <p>Altopiano basaltico unico in Europa dove vivono allo stato brado gli ultimi **cavallini selvatici della Giara**.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Parco+della+Giara+di+Gesturi" target="_blank" class="btn-relazione">📍 Mappa</a>
+            </div>
+            <div class="card-box card-trek" id="tr-4">
+                <h4>4. Cascata di Sa Stiddiosa (Seulo)</h4>
+                <p>Falesia ricoperta di felci da cui sgronda una pioggia d'acqua costante in una piscina smeraldina sul fiume.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Sa+Stiddiosa+Seulo" target="_blank" class="btn-relazione">📍 Mappa</a>
+            </div>
+        </section>
+
+        <!-- ASINARA SECTION -->
+        <section id="asinara" class="section">
+            <h2>🚲 Isola dell'Asinara (E-Bike & Pacchetti)</h2>
+            <div class="card-box" id="as-1">
+                <h4>🔋 Guida E-Bike (50 km A/R)</h4>
+                <p>Imbarco bici dal Molo di Fornelli o Porto Torres. Ricarica batteria (250-374Wh) durante il pranzo ai bar di *Cala d'Oliva* o *Cala Reale*. Auto private severamente vietate.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Fornelli+Asinara" target="_blank" class="btn-relazione">📍 Molo di Fornelli</a>
+            </div>
+        </section>
+
+        <!-- CIBO & GROTTE -->
+        <section id="cibo-grotte" class="section">
+            <h2>🍝 Enogastronomia & ❄️ Grotte al Fresco (Pausa Calore)</h2>
+            <div class="card-box card-food">
+                <h4>🍷 Agriturismi & Cosa Mangiare in Barbagia</h4>
+                <p>Prenota un pranzo tipico a prezzo fisso (35-45€ tutto incluso): *Culurgiones* di patate e menta, *Porceddu* allo spiedo con mirto, e *Seadas* al miele amaro. Degustazione Cannonau consigliata nelle cantine di Mamoiada.</p>
+            </div>
+            <div class="card-box">
+                <h4>❄️ Grotte Terrestri a 15°C (Per le ore calde 12:00-15:00)</h4>
+                <ul>
+                    <li><strong>Grotta di Su Marmuri (Ulassai):</strong> Gigantesca e freschissima, comoda da abbinare all'arrampicata a Ulassai.</li>
+                    <li><strong>Grotta di Nettuno (Alghero):</strong> Raggiungibile scendendo i 654 scalini dell'Escala del Cabirol a Capo Caccia.</li>
+                    <li><strong>Grotta di Ispinigoli (Dorgali):</strong> Custodisce una colonna stalagmitica di 38 metri.</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+    <footer><p>© 2026 Sardegna Expedition | Guida Integrale Pratica</p></footer>
+</body>
+</html>
